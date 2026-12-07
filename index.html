@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página interna: quitar esta línea al publicar -->
+<meta name="robots" content="noindex, nofollow">
 <title>Andeya Consulting | Operaciones, calidad e indicadores</title>
 <meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Diagnóstico operativo, WFM, calidad y auditoría, Lean Six Sigma y PMO de transformación.">
 <meta property="og:title" content="Andeya Consulting">
@@ -47,7 +49,7 @@
   --brand:"Instrument Sans", "Source Sans 3", Arial, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:100px}
+html{scroll-padding-top:100px}
 body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit}
@@ -205,6 +207,12 @@ footer .brand img{width:44px}
 footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.88rem;color:var(--muted)}
 
+/* Vistas: el menú muestra una sola sección */
+main > section[hidden]{display:none}
+body.single main > section{padding-top:72px}
+body.single #contacto{padding-bottom:40px!important}
+.nav-links a.active:not(.btn){color:var(--vino);font-weight:600}
+
 /* Animación de entrada */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -252,12 +260,13 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Andeya Consulting, inicio">
+    <a class="brand" href="#inicio" aria-label="Andeya Consulting, inicio">
       <img src="andeya-simbolo-color.png" alt="" width="62" height="53">
       <span class="brand-name"><strong>Andeya</strong><span>CONSULTING</span></span>
     </a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul class="nav-links" id="menu">
+      <li><a href="#inicio">Inicio</a></li>
       <li><a href="#servicios">Servicios</a></li>
       <li><a href="#sectores">Sectores</a></li>
       <li><a href="#metodo">Método</a></li>
@@ -272,7 +281,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 <main>
 
 <!-- INICIO -->
-<section class="hero">
+<section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div class="reveal">
       <span class="eyebrow">Consultoría en operaciones, calidad e indicadores</span>
@@ -280,7 +289,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
       <p class="lead">Ayudamos a organizaciones que atienden a muchas personas a planificar mejor, operar con calidad constante y demostrar sus resultados con indicadores.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#contacto">Agende un diagnóstico</a>
-        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+        <a class="btn btn-ghost" href="autoevaluacion.html">Autoevaluación gratuita</a>
       </div>
     </div>
     <div class="hero-visual reveal">
@@ -297,7 +306,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 </section>
 
 <!-- PROBLEMA -->
-<section class="alt">
+<section class="alt" id="punto-de-partida">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">El punto de partida</span>
@@ -381,27 +390,27 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Sectores</span>
-      <h2>Dónde aportamos más valor</h2>
-      <p class="lead">Trabajamos con organizaciones donde el volumen de personas atendidas hace que la planificación y la calidad definan el resultado.</p>
+      <h2>Dónde podemos aportar más valor</h2>
+      <p class="lead">Los sectores en los que queremos enfocarnos: organizaciones donde el volumen de personas atendidas hace que la planificación y la calidad definan el resultado.</p>
     </div>
     <div class="tabs reveal">
       <div class="tab-list" role="tablist" aria-label="Sectores">
-        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Contact centers y BPO</button>
+        <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="true">Atención al cliente</button>
         <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Banca, seguros y financieras</button>
         <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Servicios compartidos</button>
         <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Gobierno y cooperación</button>
-        <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Atención al cliente intensiva</button>
+        <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1">Contact centers y BPO</button>
       </div>
 
-      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-        <h3>Contact centers y BPO</h3>
-        <p class="scope">BPO medianos, nearshore y locales, y los call centers propios de las empresas.</p>
+      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5">
+        <h3>Empresas con atención al cliente</h3>
+        <p class="scope">Telecomunicaciones, retail y comercio electrónico, salud privada, turismo y viajes, y logística.</p>
         <div class="panel-grid">
-          <div><h4>El reto</h4><p>Crecieron más rápido que sus procesos. Sus clientes exigen niveles de servicio, reportes y auditorías, pero no tienen un equipo dedicado de WFM ni de calidad.</p></div>
-          <div><h4>Lo que aportamos</h4><p>La planificación, la calidad y la gestión de cuentas de un operador global, sin el costo de armar un centro de expertos propio.</p></div>
+          <div><h4>El reto</h4><p>Varios canales (teléfono, WhatsApp, chat, redes) sin un modelo común, picos de temporada y quejas que llegan a la gerencia sin datos para atacar la causa.</p></div>
+          <div><h4>Lo que podemos aportar</h4><p>Ordenamos la atención como un centro de contacto profesional: capacidad para los picos, calidad constante en todos los canales e indicadores que explican por qué se queja el cliente.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico operativo de 3 a 4 semanas sobre una o dos cuentas.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Formación</span></div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de experiencia del cliente, con mapa de canales, capacidad y causas principales de queja.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
@@ -409,7 +418,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
         <p class="scope">Bancos, aseguradoras, cooperativas, financieras y empresas de cobranza, con sus call centers, áreas de cobros y back office.</p>
         <div class="panel-grid">
           <div><h4>El reto</h4><p>Metas de recuperación y atención sin una planificación por franja horaria, presión regulatoria por calidad y trazabilidad, y proveedores de outsourcing difíciles de medir.</p></div>
-          <div><h4>Lo que aportamos</h4><p>Conectamos la operación con el riesgo y las finanzas: más recuperación y mejor servicio por quetzal invertido, con procesos documentados que resisten una auditoría.</p></div>
+          <div><h4>Lo que podemos aportar</h4><p>Conectamos la operación con el riesgo y las finanzas: más recuperación y mejor servicio por quetzal invertido, con procesos documentados que resisten una auditoría.</p></div>
         </div>
         <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de cobranza y atención, con línea base de productividad, capacidad y calidad.</p></div>
         <div class="chips"><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
@@ -420,7 +429,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
         <p class="scope">Centros de finanzas y contabilidad, nómina, recursos humanos, compras y soporte de empresas regionales o multinacionales con sede en Guatemala.</p>
         <div class="panel-grid">
           <div><h4>El reto</h4><p>Procesos distintos por país o por área, un volumen de tareas difícil de planificar y una casa matriz que pide ahorros y métricas comparables.</p></div>
-          <div><h4>Lo que aportamos</h4><p>Estandarizamos cómo trabaja el centro, medimos su capacidad real y convertimos las mejoras en ahorros que se pueden demostrar a la casa matriz.</p></div>
+          <div><h4>Lo que podemos aportar</h4><p>Estandarizamos cómo trabaja el centro, medimos su capacidad real y convertimos las mejoras en ahorros que se pueden demostrar a la casa matriz.</p></div>
         </div>
         <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de procesos de un área, por ejemplo cuentas por pagar o nómina, con tiempos, pasos y capacidad.</p></div>
         <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
@@ -431,21 +440,21 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
         <p class="scope">Instituciones con atención ciudadana, programas de modernización del Estado y organismos de cooperación internacional.</p>
         <div class="panel-grid">
           <div><h4>El reto</h4><p>Alta demanda ciudadana con recursos limitados, metas de modernización y satisfacción sin una forma clara de medirlas, y muchas instituciones y plazos que coordinar.</p></div>
-          <div><h4>Lo que aportamos</h4><p>Llevamos a la atención ciudadana la disciplina de los mejores centros de contacto: trámites más simples, equipos bien dimensionados y resultados que se pueden reportar.</p></div>
+          <div><h4>Lo que podemos aportar</h4><p>Llevamos a la atención ciudadana la disciplina de los mejores centros de contacto: trámites más simples, equipos bien dimensionados y resultados que se pueden reportar.</p></div>
         </div>
         <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de atención ciudadana de 4 a 6 semanas.</p></div>
         <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
       </div>
 
-      <div class="panel" role="tabpanel" id="p5" aria-labelledby="t5" hidden>
-        <h3>Empresas con atención al cliente intensiva</h3>
-        <p class="scope">Telecomunicaciones, retail y comercio electrónico, salud privada, turismo y viajes, y logística.</p>
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+        <h3>Contact centers y BPO</h3>
+        <p class="scope">BPO medianos, nearshore y locales, y los call centers propios de las empresas.</p>
         <div class="panel-grid">
-          <div><h4>El reto</h4><p>Varios canales (teléfono, WhatsApp, chat, redes) sin un modelo común, picos de temporada y quejas que llegan a la gerencia sin datos para atacar la causa.</p></div>
-          <div><h4>Lo que aportamos</h4><p>Ordenamos la atención como un centro de contacto profesional: capacidad para los picos, calidad constante en todos los canales e indicadores que explican por qué se queja el cliente.</p></div>
+          <div><h4>El reto</h4><p>Crecieron más rápido que sus procesos. Sus clientes exigen niveles de servicio, reportes y auditorías, pero no tienen un equipo dedicado de WFM ni de calidad.</p></div>
+          <div><h4>Lo que podemos aportar</h4><p>La planificación, la calidad y la gestión de cuentas de un operador global, sin el costo de armar un centro de expertos propio.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de experiencia del cliente, con mapa de canales, capacidad y causas principales de queja.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
+        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico operativo de 3 a 4 semanas sobre una o dos cuentas.</p></div>
+        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Formación</span></div>
       </div>
     </div>
   </div>
@@ -508,28 +517,13 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
         <p>Cierre de acciones correctivas en una cuenta, con una cadencia de seguimiento a 30, 60 y 90 días.</p>
         <span class="who">Mejora continua</span>
       </div>
-      <div class="result reveal">
-        <b>350<small>+</small></b>
-        <p>Personas en portafolios liderados, incluida una cuenta de finanzas y nómina de más de 300 FTE.</p>
-        <span class="who">Operaciones</span>
-      </div>
-      <div class="result reveal">
-        <b>13 <small>+ 9</small></b>
-        <p>Procedimientos (SOP) y herramientas estándar que unificaron un mismo método en Europa, Filipinas y Guatemala.</p>
-        <span class="who">Estandarización</span>
-      </div>
-      <div class="result reveal">
-        <b>58</b>
-        <p>Iniciativas de mejora cerradas en un año, cerca del 90% dentro del plazo.</p>
-        <span class="who">Excelencia de procesos</span>
-      </div>
     </div>
     <p class="note reveal">Las cifras corresponden a resultados de los socios en roles previos dentro de organizaciones globales. Por confidencialidad, no se mencionan los nombres de los clientes.</p>
   </div>
 </section>
 
 <!-- NOSOTROS: MISIÓN, VISIÓN Y VALORES -->
-<section id="nosotros">
+<section id="nosotros" data-solo="true" hidden>
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Nosotros</span>
@@ -560,7 +554,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 </section>
 
 <!-- EQUIPO -->
-<section id="equipo" class="alt">
+<section id="equipo">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Equipo</span>
@@ -614,6 +608,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
         <p>En una primera conversación de 30 minutos entendemos su situación y le decimos con honestidad si un diagnóstico tiene sentido.</p>
       </div>
       <div class="contact-actions">
+        <a href="autoevaluacion.html">
+          <span>Autoevaluación gratuita<small>Conozca el nivel de madurez de su operación</small></span><span>→</span></a>
         <a href="https://wa.me/50247684580?text=Hola%2C%20me%20interesa%20conversar%20sobre%20un%20diagn%C3%B3stico%20operativo." target="_blank" rel="noopener">
           <span>WhatsApp<small>+502 4768-4580</small></span><span>→</span></a>
         <a href="mailto:amonzon.p@gmail.com?subject=Consulta%20-%20Andeya%20Consulting">
@@ -629,12 +625,12 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 
 <footer>
   <div class="wrap foot">
-    <a class="brand" href="#top">
+    <a class="brand" href="#inicio">
       <img src="andeya-simbolo-color.png" alt="" width="44" height="38">
       <span class="brand-name"><strong>Andeya</strong><span>CONSULTING</span></span>
     </a>
     <span>Hacemos visible el camino a la excelencia · Ciudad de Guatemala</span>
-    <span>© <span id="year">2026</span> Andeya Consulting</span>
+    <span>© <span id="year">2026</span> Andeya Consulting, S.A.</span>
   </div>
 </footer>
 
@@ -666,6 +662,22 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// Vistas: «Inicio» muestra todo (menos Nosotros); cada opción del menú muestra solo su sección
+const views=[...document.querySelectorAll('main > section')];
+const navLinks=[...document.querySelectorAll('.nav-links a')];
+function showView(){
+  const id=decodeURIComponent(location.hash.slice(1));
+  const target=views.find(v=>v.id===id);
+  const single=!!target && id!=='inicio';
+  document.body.classList.toggle('single',single);
+  views.forEach(v=>{ v.hidden = single ? v!==target : v.dataset.solo==='true'; });
+  navLinks.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+(single?id:'inicio')));
+  window.scrollTo({top:0,behavior:'instant'});
+  document.querySelectorAll('main > section:not([hidden]) .reveal').forEach(el=>el.classList.add('in'));
+}
+addEventListener('hashchange',showView);
+showView();
 </script>
 </body>
 </html>
