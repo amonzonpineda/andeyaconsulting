@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monzón &amp; Moreira Consulting | Operaciones, calidad e indicadores</title>
+<title>Andeya Consulting | Operaciones, calidad e indicadores</title>
 <meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Diagnóstico operativo, WFM, calidad y auditoría, Lean Six Sigma y PMO de transformación.">
-<meta property="og:title" content="Monzón &amp; Moreira Consulting">
-<meta property="og:description" content="Planificamos, medimos y sostenemos la mejora de operaciones que atienden a muchas personas.">
+<meta property="og:title" content="Andeya Consulting">
+<meta property="og:description" content="Hacemos visible el camino a la excelencia. Consultoría en operaciones, calidad e indicadores en Guatemala.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="sigma-vino.png">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=2">
-<link rel="shortcut icon" type="image/png" href="favicon.png?v=2">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="andeya-og.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-andeya.png?v=3">
+<link rel="icon" href="favicon-andeya.ico?v=3" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon-andeya.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
 
 <!-- Google Analytics: reemplace G-XXXXXXXXXX por el ID nuevo de la firma y quite los comentarios
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
@@ -41,8 +41,10 @@
   --oro-light:#D9B25F;
   --radius:14px;
   --max:1180px;
-  --serif:"Newsreader", Georgia, "Times New Roman", serif;
-  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* Familia 1: Source Sans (texto y títulos). Familia 2: Instrument Sans (logotipo y etiquetas) */
+  --serif:"Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+  --sans:"Source Sans 3", "Source Sans Pro", Arial, sans-serif;
+  --brand:"Instrument Sans", "Source Sans 3", Arial, sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -50,12 +52,12 @@ body{font-family:var(--sans);color:var(--text);background:var(--bg);font-size:17
 img{max-width:100%;display:block}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
-h1,h2,h3{color:var(--ink);font-weight:500;line-height:1.15}
-h1,h2{font-family:var(--serif);letter-spacing:-.01em}
+h1,h2,h3{color:var(--ink);font-weight:700;line-height:1.12}
+h1,h2{font-family:var(--sans);letter-spacing:-.015em}
 h1{font-size:clamp(2.4rem,5vw,3.75rem)}
 h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
 h3{font-size:1.12rem;font-weight:600;letter-spacing:-.005em}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--brand);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--oro)}
 .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
 section{padding:104px 0}
@@ -78,8 +80,8 @@ header.scrolled{border-bottom-color:var(--line)}
 .brand img{width:62px;height:auto}
 footer .brand img{width:44px}
 .brand-name{display:flex;flex-direction:column;line-height:1.05}
-.brand-name strong{font-weight:600;font-size:1.38rem;color:var(--vino);letter-spacing:-.01em}
-.brand-name span{font-size:.72rem;letter-spacing:.34em;color:var(--muted);margin-top:4px}
+.brand-name strong{font-family:var(--brand);font-weight:600;font-size:1.38rem;color:var(--vino);letter-spacing:-.01em}
+.brand-name span{font-family:var(--brand);font-size:.72rem;letter-spacing:.34em;color:var(--muted);margin-top:4px}
 .nav-links{display:flex;align-items:center;gap:30px;list-style:none}
 .nav-links a{text-decoration:none;font-size:.93rem;font-weight:500;color:var(--text)}
 .nav-links a:hover{color:var(--vino)}
@@ -93,14 +95,14 @@ footer .brand img{width:44px}
 .hero{padding:72px 0 96px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
 .hero h1{margin:22px 0 24px}
-.hero h1 em{font-style:italic;color:var(--vino)}
+.hero h1 em{font-style:normal;color:var(--vino)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .hero-visual{position:relative}
 .hero-card{background:var(--bg-alt);border-radius:24px;padding:36px 34px 30px;position:relative}
 .hero-card .mark{width:132px;margin-bottom:28px}
 .hero-stats{display:grid;gap:18px}
 .hero-stat{display:flex;align-items:baseline;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
-.hero-stat b{font-family:var(--serif);font-weight:500;font-size:2.1rem;color:var(--vino);min-width:118px;line-height:1}
+.hero-stat b{font-family:var(--sans);font-weight:700;font-size:2.1rem;color:var(--vino);min-width:118px;line-height:1}
 .hero-stat span{font-size:.93rem;color:var(--muted);line-height:1.4}
 
 /* Problema */
@@ -132,7 +134,7 @@ footer .brand img{width:44px}
 .tab:focus-visible{outline:2px solid var(--vino);outline-offset:2px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:44px}
 .panel[hidden]{display:none}
-.panel h3{font-family:var(--serif);font-weight:500;font-size:1.75rem;margin-bottom:8px}
+.panel h3{font-family:var(--sans);font-weight:700;font-size:1.75rem;margin-bottom:8px}
 .panel .scope{color:var(--muted);margin-bottom:30px}
 .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .panel-grid h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
@@ -146,7 +148,7 @@ footer .brand img{width:44px}
 /* Resultados */
 .results-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .result{border:1px solid var(--line);border-radius:var(--radius);padding:32px 30px;background:#fff}
-.result b{display:block;font-family:var(--serif);font-weight:500;font-size:2.9rem;line-height:1;color:var(--vino);margin-bottom:16px}
+.result b{display:block;font-family:var(--sans);font-weight:700;font-size:2.9rem;line-height:1;color:var(--vino);margin-bottom:16px}
 .result b small{font-size:1.4rem;color:var(--oro)}
 .result p{font-size:.96rem}
 .result .who{display:block;margin-top:16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -161,13 +163,25 @@ footer .brand img{width:44px}
 .step p{color:var(--muted);font-size:.95rem;margin-top:10px}
 .step .time{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--oro);letter-spacing:.04em}
 
+/* Propósito */
+.purpose{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.purpose-mv{display:flex;flex-direction:column;gap:36px}
+.purpose-mv h3{font-family:var(--brand);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:10px}
+.purpose-mv p{font-size:1.28rem;line-height:1.5;color:var(--ink)}
+.purpose-mv .slogan{font-size:1.15rem;color:var(--vino);font-weight:600;border-top:1px solid var(--line);padding-top:24px}
+.values{list-style:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 32px}
+.values li{padding:20px 0;border-bottom:1px solid var(--line)}
+.values li:last-child{border-bottom:0}
+.values b{display:block;color:var(--vino);font-size:1.05rem;margin-bottom:4px}
+.values span{color:var(--muted);font-size:.96rem}
+
 /* Equipo */
 .team{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .person{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:grid;grid-template-columns:200px 1fr}
 .person img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15)}
 .person-body{padding:30px 30px 28px}
 .person .role{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--vino);margin:6px 0 14px}
-.person h3{font-family:var(--serif);font-weight:500;font-size:1.6rem}
+.person h3{font-family:var(--sans);font-weight:700;font-size:1.6rem}
 .person p{font-size:.94rem;color:var(--muted)}
 .creds{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:6px}
 .creds li{font-size:.86rem;padding-left:18px;position:relative;color:var(--text)}
@@ -214,7 +228,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
   .nav-links .btn{margin-top:16px;display:inline-flex;border:0;padding:12px 22px}
   .menu-btn{display:inline-flex}
   .hero{padding:40px 0 72px}
-  .hero-grid,.contact{grid-template-columns:1fr}
+  .hero-grid,.contact,.purpose{grid-template-columns:1fr}
   .problem-grid,.results-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
   .step::after{display:none}
@@ -238,9 +252,9 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 
 <header id="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Monzón & Moreira Consulting, inicio">
-      <img src="sigma-vino-sm.png" alt="" width="62" height="54">
-      <span class="brand-name"><strong>Monzón &amp; Moreira</strong><span>CONSULTING</span></span>
+    <a class="brand" href="#top" aria-label="Andeya Consulting, inicio">
+      <img src="andeya-simbolo-color.png" alt="" width="62" height="53">
+      <span class="brand-name"><strong>Andeya</strong><span>CONSULTING</span></span>
     </a>
     <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span></button>
     <ul class="nav-links" id="menu">
@@ -248,6 +262,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
       <li><a href="#sectores">Sectores</a></li>
       <li><a href="#metodo">Método</a></li>
       <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
       <li><a href="#equipo">Equipo</a></li>
       <li><a class="btn btn-primary" href="#contacto">Conversemos</a></li>
     </ul>
@@ -270,7 +285,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
     </div>
     <div class="hero-visual reveal">
       <div class="hero-card">
-        <img class="mark" src="sigma-vino.png" alt="Símbolo de Monzón & Moreira Consulting" width="132" height="115">
+        <img class="mark" src="andeya-simbolo-color.png" alt="Símbolo de Andeya Consulting: sigma con torre andon" width="132" height="113">
         <div class="hero-stats">
           <div class="hero-stat"><b>27+</b><span>años de experiencia combinada en operaciones globales y transformación</span></div>
           <div class="hero-stat"><b>3</b><span>regiones atendidas en nuestra trayectoria: LATAM, EMEA y APAC</span></div>
@@ -513,8 +528,39 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
   </div>
 </section>
 
+<!-- NOSOTROS: MISIÓN, VISIÓN Y VALORES -->
+<section id="nosotros">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Nosotros</span>
+      <h2>Andeya: ver a tiempo y decidir con datos</h2>
+      <p class="lead">Nuestro nombre une Andon, la señal que avisa del problema a tiempo, y Obeya, la sala donde se ven los indicadores y se decide.</p>
+    </div>
+    <div class="purpose">
+      <div class="purpose-mv reveal">
+        <div>
+          <h3>Misión</h3>
+          <p>Hacemos visible lo que pasa en la operación de nuestros clientes para que la conviertan en decisiones y sus decisiones en resultados medibles. Construimos con sus equipos procesos más eficientes, indicadores claros, gestión disciplinada de proyectos y líderes capaces de sostener la mejora continua por sí mismos.</p>
+        </div>
+        <div>
+          <h3>Visión</h3>
+          <p>Que en 2030 las organizaciones de Guatemala y Centroamérica con las que trabajamos tengan una cultura que mejora por sí misma: ven sus problemas a tiempo, deciden con datos y sostienen sus resultados más allá de nuestra intervención.</p>
+        </div>
+        <p class="slogan">Hacemos visible el camino a la excelencia.</p>
+      </div>
+      <ul class="values reveal" aria-label="Valores">
+        <li><b>Claridad</b><span>Hacemos visible lo que importa.</span></li>
+        <li><b>Rigor</b><span>Método y disciplina en cada paso.</span></li>
+        <li><b>Impacto sostenible</b><span>Resultados que permanecen.</span></li>
+        <li><b>Integridad</b><span>Decimos lo que vemos y cumplimos lo que prometemos.</span></li>
+        <li><b>Mejora constante</b><span>Practicamos lo que enseñamos.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- EQUIPO -->
-<section id="equipo">
+<section id="equipo" class="alt">
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Equipo</span>
@@ -570,7 +616,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
       <div class="contact-actions">
         <a href="https://wa.me/50247684580?text=Hola%2C%20me%20interesa%20conversar%20sobre%20un%20diagn%C3%B3stico%20operativo." target="_blank" rel="noopener">
           <span>WhatsApp<small>+502 4768-4580</small></span><span>→</span></a>
-        <a href="mailto:amonzon.p@gmail.com?subject=Consulta%20-%20Monz%C3%B3n%20%26%20Moreira%20Consulting">
+        <a href="mailto:amonzon.p@gmail.com?subject=Consulta%20-%20Andeya%20Consulting">
           <span>Correo<small>amonzon.p@gmail.com</small></span><span>→</span></a>
         <a href="https://www.linkedin.com/in/oscar-monzon-pineda" target="_blank" rel="noopener">
           <span>LinkedIn<small>Escríbanos por mensaje directo</small></span><span>→</span></a>
@@ -584,11 +630,11 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#top">
-      <img src="sigma-vino-sm.png" alt="" width="36" height="31">
-      <span class="brand-name"><strong>Monzón &amp; Moreira</strong><span>CONSULTING</span></span>
+      <img src="andeya-simbolo-color.png" alt="" width="44" height="38">
+      <span class="brand-name"><strong>Andeya</strong><span>CONSULTING</span></span>
     </a>
-    <span>Ciudad de Guatemala · Consultoría para Guatemala y la región</span>
-    <span>© <span id="year">2026</span> Monzón &amp; Moreira Consulting</span>
+    <span>Hacemos visible el camino a la excelencia · Ciudad de Guatemala</span>
+    <span>© <span id="year">2026</span> Andeya Consulting</span>
   </div>
 </footer>
 
