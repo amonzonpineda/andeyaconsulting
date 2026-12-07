@@ -52,10 +52,10 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 .err{color:#b3261e;font-size:14px;margin:12px 0 0;min-height:1em}
 </style>
 <section class="card intro" id="s-intro">
-  <h1>Autoevaluación de madurez operativa</h1>
-  <p>Responda 25 afirmaciones sobre cómo funciona hoy su organización. Al final verá su índice de madurez, un gráfico por dimensión y tres recomendaciones. Toma de 8 a 10 minutos.</p>
-  <ul><li>Procesos</li><li>KPIs y datos</li><li>Gestión de proyectos</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
-  <p><strong>Cómo responder:</strong> indique qué tanto describe cada afirmación la realidad actual de su organización, no cómo debería ser.</p>
+  <h1>Autoevaluación de su empresa</h1>
+  <p>Responda unas afirmaciones sobre cómo funciona hoy su empresa. Al final verá su nivel, un gráfico por área y tres recomendaciones. Toma entre 3 y 10 minutos, según el tamaño de su empresa.</p>
+  <ul><li>Procesos</li><li>Resultados y datos</li><li>Proyectos</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
+  <p><strong>Cómo responder:</strong> indique qué tan cierta es cada frase en su empresa hoy, no cómo le gustaría que fuera. No hay respuestas buenas ni malas.</p>
   <div class="scale" id="scaleLegend"></div>
   <p class="note">Sus resultados aparecerán en esta misma página al responder la última pregunta.</p>
   <div class="actions"><span></span><button class="btn" id="start" type="button">Comenzar</button></div>
@@ -71,20 +71,48 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   <h2>Sus datos</h2>
   <p class="hint">Sirven para preparar su informe. No suman puntaje.</p>
   <div class="form">
+    <div class="field"><label for="f-size">¿Cuántas personas trabajan en su empresa?</label><select id="f-size" required><option value="">Seleccione</option><option value="1 a 10">1 a 10 personas</option><option value="11 a 80">11 a 80 personas</option><option value="Más de 80">Más de 80 personas</option></select></div>
+    <p class="note" id="sizeNote" hidden>Por la cantidad de personas que trabajan en su empresa, y para brindarle una mejor atención, preferimos conversar con usted. Le haremos unas preguntas y podrá solicitar una cita.</p>
     <div class="field"><label for="f-name">Nombre y apellido</label><input id="f-name" autocomplete="name" required></div>
     <div class="field"><label for="f-email">Correo corporativo</label><input id="f-email" type="email" autocomplete="email" required></div>
-    <div class="field"><label for="f-phone">Teléfono (opcional)</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div class="field"><label for="f-phone" id="lbl-phone">Teléfono (opcional)</label><input id="f-phone" type="tel" autocomplete="tel" inputmode="tel"></div>
     <div class="field"><label for="f-company">Empresa o institución</label><input id="f-company" autocomplete="organization" required></div>
     <div class="field"><label for="f-role">Cargo</label><select id="f-role" required><option value="">Seleccione</option><option>Dirección general</option><option>Gerencia</option><option>Jefatura o supervisión</option><option>Analista o especialista</option><option>Otro</option></select></div>
     <div class="field"><label for="f-sector">Sector</label><select id="f-sector" required><option value="">Seleccione</option><option>Servicios</option><option>Comercio</option><option>Manufactura</option><option>Financiero</option><option>Tecnología</option><option>Sector público</option><option>Otro</option></select></div>
-    <div class="field"><label for="f-size">Número de colaboradores</label><select id="f-size" required><option value="">Seleccione</option><option>1 a 10</option><option>11 a 80</option><option>81 a 200</option><option>201 a 1,000</option><option>Más de 1,000</option></select></div>
-    <div class="field"><label for="f-scope">¿Qué evalúa?</label><select id="f-scope" required><option value="">Seleccione</option><option>Toda la organización</option><option>Un área específica</option></select></div>
+    <div class="field" id="field-scope" hidden><label for="f-scope">¿Qué evalúa?</label><select id="f-scope" required><option value="">Seleccione</option><option>Toda la organización</option><option>Un área específica</option></select></div>
     <div class="field"><label for="f-challenge">Principal reto de su organización hoy (opcional)</label><textarea id="f-challenge" rows="2"></textarea></div>
     <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-    <label class="check"><input type="checkbox" id="f-consent"><span>Autorizo a Almenara Consulting a usar mis respuestas para preparar mi informe y contactarme sobre el resultado.</span></label>
+    <label class="check"><input type="checkbox" id="f-consent"><span>Autorizo a Almenara Consulting a usar mis respuestas para preparar mi informe y contactarme sobre el resultado o la cita.</span></label>
   </div>
   <p class="err" id="err-profile" role="alert"></p>
   <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="profileNext">Continuar</button></div>
+</section>
+
+<section class="card" id="s-explore" hidden>
+  <h2>Cuéntenos de su empresa</h2>
+  <p class="hint">Cinco preguntas para conocer su negocio. No hay respuestas buenas ni malas y no suman puntaje.</p>
+  <div class="form">
+    <div class="field"><label for="x-giro">¿A qué se dedica su empresa y qué producto o servicio vende?</label><input id="x-giro" required></div>
+    <div class="field"><label for="x-mandos">¿Cuántos gerentes o supervisores tienen equipos a su cargo?</label><select id="x-mandos" required><option value="">Seleccione</option><option>1 a 5</option><option>6 a 15</option><option>16 a 30</option><option>Más de 30</option></select></div>
+    <div class="field"><label for="x-sedes">¿En cuántos lugares opera (oficinas, plantas, tiendas)?</label><select id="x-sedes" required><option value="">Seleccione</option><option>Uno</option><option>2 a 5</option><option>Más de 5</option></select></div>
+    <div class="field"><label for="x-pre">¿Qué es lo que más le preocupa o quiere mejorar hoy?</label><select id="x-pre" required><option value="">Seleccione</option><option>Calidad y errores</option><option>Costos</option><option>Entregas a tiempo</option><option>Ventas y servicio al cliente</option><option>Rotación o desarrollo del personal</option><option>Falta de datos para decidir</option><option>Otro</option></select></div>
+    <div class="field"><label for="x-exp">¿Han hecho antes proyectos de mejora o usan un sistema de gestión?</label><select id="x-exp" required><option value="">Seleccione</option><option>No, nunca</option><option>Algo informal, sin sistema</option><option>Sí, con apoyo de un consultor</option><option>Sí, con un sistema o certificación formal</option></select></div>
+    <div class="field"><label for="x-detalle">Cuéntenos algo más (opcional)</label><textarea id="x-detalle" rows="2"></textarea></div>
+    <h3>Solicite su cita</h3>
+    <div class="field"><label for="c-fecha">Día que le conviene</label><input id="c-fecha" type="date" required></div>
+    <div class="field"><label for="c-hora">Horario</label><select id="c-hora" required><option value="">Seleccione</option><option>Mañana (8:00 a 12:00)</option><option>Tarde (1:00 a 5:00)</option></select></div>
+    <div class="field"><label for="c-modo">Modalidad</label><select id="c-modo" required><option value="">Seleccione</option><option>Videollamada</option><option>Presencial</option></select></div>
+    <p class="hint">Le confirmaremos la hora por correo o teléfono.</p>
+  </div>
+  <p class="err" id="err-explore" role="alert"></p>
+  <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="exploreNext">Solicitar cita</button></div>
+</section>
+
+<section class="card" id="s-done" hidden>
+  <h2>Gracias, <span id="doneName"></span></h2>
+  <p>Por la cantidad de personas que trabajan en su empresa, preferimos conversar con usted para brindarle una mejor atención. Recibimos su solicitud de cita para el <strong id="doneReq"></strong></p>
+  <p>Le confirmaremos la hora por correo o teléfono.</p>
+  <div class="actions" id="doneLinks"></div>
 </section>
 
 <style>
@@ -127,9 +155,9 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   </div>
   <p id="resLevelText"></p>
   <svg class="radar" id="radar" viewBox="-60 0 640 420" role="img" aria-label="Gráfico de radar por dimensión"></svg>
-  <table class="dims"><thead><tr><th>Dimensión</th><th>Nivel</th><th>Puntaje (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
+  <table class="dims"><thead><tr><th>Área</th><th>Nivel</th><th>Puntaje (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
   <div><h2>Sus tres prioridades</h2><ol class="recos" id="recos"></ol></div>
-  <p class="hint">Este informe se genera con reglas fijas del modelo de madurez de Almenara. En la versión final, nuestro equipo lo revisa antes de enviarlo.</p>
+  <p class="hint" id="resHint"></p>
 </section>
 
 <section class="card sendbox" id="s-send" hidden>
@@ -148,45 +176,70 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <script>
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzm61BExlhCfD-uzHaS7O328XlwIMZV5wfAJfRwSR-pD-rJPtPuDaJcCMsqnnG_9M1L/exec"; // Pegue aquí la URL de la aplicación web de Apps Script (termina en /exec)
 const RESULTS_EMAIL = ""; // Opcional: correo que se muestra si el envío automático falla
-const SCALE = [[1,"No existe","No se hace o no tenemos esto"],[2,"Informal","Se hace a veces, depende de la persona"],[3,"Definido","Está definido, pero no se cumple de forma consistente"],[4,"Consistente","Se cumple de forma consistente y se le da seguimiento"],[5,"Mejora continua","Se cumple, se mide y se mejora de forma regular"]];
-const DIMS = [
- {id:"P",name:"Procesos",svc:"Mejora continua",q:["Los procesos clave de la organización están documentados y actualizados.","Cada proceso clave tiene un dueño responsable de su desempeño.","Las tareas se realizan de la misma forma sin importar quién las haga.","Se identifican y eliminan desperdicios: reprocesos, esperas y pasos innecesarios.","Los cambios a un proceso se prueban, documentan y comunican antes de aplicarse."],
-  reco:["Mapee los 3 a 5 procesos que más impactan al cliente, asígneles un dueño y documente cómo se hacen hoy. Sin un estándar no hay base para mejorar.","Haga que los estándares se cumplan: revise su uso en el día a día, simplifique los que no se siguen y mida reprocesos y tiempos de espera.","Ataque desperdicios con eventos de mejora (Kaizen) en los procesos de mayor volumen o costo, y mida el ahorro logrado."]},
- {id:"K",name:"KPIs y datos",svc:"Medición y gestión de KPIs",q:["Existen indicadores (KPIs) definidos para los objetivos de la organización y de cada área.","Los datos de los indicadores son confiables y se obtienen sin gran esfuerzo manual.","Los indicadores se revisan con una frecuencia definida (diaria, semanal o mensual).","Las decisiones importantes se toman con base en datos, no solo en experiencia o intuición.","Cuando un indicador se desvía, se analiza la causa y se define una acción con responsable y fecha."],
-  reco:["Defina de 5 a 7 indicadores clave ligados a sus objetivos, con fórmula, fuente y responsable, y fije una línea base de partida.","Instale una rutina de revisión de indicadores con frecuencia fija y reduzca el trabajo manual para obtener los datos.","Pase de reportar a actuar: análisis de causa raíz para cada desviación relevante y planes de acción con seguimiento."]},
- {id:"G",name:"Gestión de proyectos",svc:"Gestión de programas y proyectos",q:["Los proyectos se aprueban y priorizan con criterios claros (valor, costo, riesgo).","Cada proyecto tiene alcance, cronograma, responsables y presupuesto definidos.","Se da seguimiento periódico al avance, los riesgos y los problemas de cada proyecto.","Los proyectos se terminan en el tiempo y con el presupuesto acordados.","Al cerrar un proyecto se miden sus beneficios y se documentan las lecciones aprendidas."],
-  reco:["Cree un registro único de proyectos con alcance, responsable y fecha, y un criterio simple para priorizar cuáles se hacen.","Establezca un seguimiento quincenal de avance y riesgos, y una plantilla estándar para arrancar cada proyecto.","Mida los beneficios reales de cada proyecto al cerrarlo y use ese dato para priorizar la cartera siguiente."]},
- {id:"L",name:"Liderazgo",svc:"Coaching y desarrollo de liderazgo",q:["Los líderes tienen rutinas de seguimiento con sus equipos (reuniones cortas, reuniones uno a uno).","Los líderes dan retroalimentación y acompañamiento (coaching) a sus colaboradores de forma regular.","Los objetivos de cada persona están alineados con los objetivos de la organización.","Existe un plan de formación para líderes y mandos medios.","Los líderes son evaluados también por cómo desarrollan a su equipo, no solo por sus resultados."],
-  reco:["Defina rutinas básicas para cada líder: una reunión corta diaria o semanal con su equipo y una reunión uno a uno al mes por colaborador.","Forme a los mandos medios en retroalimentación y coaching, y alinee los objetivos individuales con los del área.","Incluya el desarrollo del equipo en la evaluación de los líderes y forme líderes internos que acompañen a otros."]},
- {id:"C",name:"Cultura de mejora",svc:"Mejora continua",q:["Los colaboradores proponen mejoras y existe un canal para hacerlo.","Las propuestas de mejora se evalúan y se da respuesta a quien las hizo.","Los problemas se tratan como oportunidades de aprendizaje, no como búsqueda de culpables.","Se usan métodos estructurados para resolver problemas (por ejemplo PDCA, A3 o 5 porqués).","Las mejoras logradas se reconocen y se comparten entre áreas."],
-  reco:["Abra un canal simple para que los colaboradores propongan mejoras y responda a cada propuesta en un plazo definido.","Capacite a los equipos en un método estándar de solución de problemas (PDCA o A3) y aplíquelo en problemas reales.","Reconozca y comparta las mejoras entre áreas, y mida cuántas se implementan y qué impacto tienen."]}
+const BOOKING_URL = ""; // Opcional: enlace a su calendario de citas (Google Calendar, GoHighLevel, etc.)
+const WHATSAPP = ""; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
+const SCALE = [[1,"No es cierto","No lo hacemos o no lo tenemos"],[2,"Poco cierto","Pasa a veces o depende de la persona"],[3,"A medias","Lo tenemos, pero no siempre se cumple"],[4,"Bastante cierto","Casi siempre se cumple"],[5,"Totalmente cierto","Siempre se cumple y lo mejoramos"]];
+const TABS = {1:"T1 Micro 1-10", 2:"T2 Pequena 11-80", 3:"T3 Mas de 80"};
+const TIER_OF = {"1 a 10":1, "11 a 80":2, "Más de 80":3};
+const QS = {
+ 1:{
+  P:["En mi negocio sabemos cómo se hace cada trabajo importante, y no depende de una sola persona.","Cuando algo sale mal, buscamos arreglar la causa y no solo apagar el incendio del momento."],
+  K:["Cada mes sé cuánto vendo, cuánto gasto y cuánto gano.","Tengo claras 2 o 3 cifras que reviso seguido para saber si el negocio va bien."],
+  G:["Los pedidos o trabajos tienen responsable y fecha de entrega, y los anotamos en algún lugar (no solo de memoria).","Entregamos a tiempo y como prometimos a nuestros clientes."],
+  L:["Mi equipo sabe qué se espera de cada persona y converso con ellos con regularidad.","Cuando alguien se equivoca, le explico cómo hacerlo mejor y le doy seguimiento."],
+  C:["Mis colaboradores me comparten ideas para mejorar y las tomo en cuenta.","Cada cierto tiempo revisamos qué podemos hacer mejor y lo ponemos en práctica."]
+ },
+ 2:{
+  P:["Los trabajos principales de la empresa están explicados paso a paso (en un documento, video o lista de pasos) y están al día.","Cada trabajo importante tiene una persona responsable de que salga bien.","Un trabajo se hace igual sin importar quién lo haga.","Detectamos y evitamos el trabajo repetido, las esperas y los pasos que no sirven.","Antes de cambiar la forma de hacer un trabajo, lo probamos y avisamos a todos los involucrados."],
+  K:["Tenemos metas claras y números para medirlas, en la empresa y en cada área (por ejemplo ventas, entregas a tiempo, quejas).","Los números que usamos son confiables y los obtenemos sin pasar horas armando reportes a mano.","Revisamos esos números en fechas fijas (cada semana o cada mes).","Las decisiones importantes se toman mirando los números, no solo la experiencia o la intuición.","Cuando un número sale mal, buscamos la causa y acordamos qué hacer, quién lo hace y para cuándo."],
+  G:["Decidimos qué proyectos o trabajos nuevos hacer con criterios claros (cuánto cuestan, qué ganamos, qué riesgo tienen).","Cada proyecto tiene claro qué se va a hacer, quién responde, las fechas y el presupuesto.","Revisamos con regularidad cómo van los proyectos, sus riesgos y sus problemas.","Los proyectos terminan en la fecha y con el presupuesto previstos.","Al terminar un proyecto revisamos qué resultados dio y qué aprendimos."],
+  L:["Los jefes se reúnen con sus equipos con regularidad (reuniones cortas o conversaciones uno a uno).","Los jefes orientan y dan retroalimentación a sus colaboradores de forma regular.","Cada persona sabe qué se espera de ella y cómo aporta a los objetivos de la empresa.","Se capacita a los jefes y supervisores para dirigir mejor.","A los jefes también se les evalúa por cómo desarrollan a su gente, no solo por sus resultados."],
+  C:["Los colaboradores proponen mejoras y saben cómo hacerlo.","Las ideas de mejora se revisan y se le responde a quien las propuso.","Cuando hay un error, se busca aprender y arreglarlo, no buscar culpables.","Cuando hay un problema, seguimos una forma ordenada de resolverlo (por ejemplo, preguntar “por qué” varias veces hasta llegar a la causa).","Las mejoras logradas se reconocen y se comparten con otras áreas."]
+ }
+};
+const DIM_META = [
+ {id:"P",name:"Procesos",svc:"Mejora continua",reco:["Escriba, paso a paso, cómo se hacen los 3 a 5 trabajos más importantes de su negocio y nombre a un responsable de cada uno. Sin una forma clara de hacerlo, es difícil mejorar.","Logre que lo escrito se cumpla: revise cada semana si se sigue, simplifique lo que nadie usa y anote cuántas veces hay que repetir trabajo.","Busque dónde se pierde tiempo o dinero (esperas, repeticiones, pasos de más) en los trabajos de mayor volumen y mida cuánto ahorra cada mejora."]},
+ {id:"K",name:"Resultados y datos",svc:"Medición y gestión de KPIs",reco:["Elija de 3 a 5 cifras clave ligadas a sus objetivos (por ejemplo ventas, entregas a tiempo, quejas), defina cómo se calculan y quién las anota, y empiece a registrarlas.","Fije un día para revisar sus cifras, cada semana o cada mes, y reduzca el trabajo manual para obtenerlas.","Pase de mirar cifras a actuar: cuando una sale mal, busque la causa y acuerde qué hacer, quién y para cuándo."]},
+ {id:"G",name:"Proyectos",svc:"Gestión de programas y proyectos",reco:["Anote todos los proyectos y pedidos en un solo lugar, con responsable y fecha de entrega, y decida con un criterio simple cuáles se hacen primero.","Revise el avance y los problemas cada 15 días y use la misma plantilla para arrancar cada proyecto.","Al cerrar cada proyecto, mida qué resultados dio y use ese dato para decidir los siguientes."]},
+ {id:"L",name:"Liderazgo",svc:"Coaching y desarrollo de liderazgo",reco:["Defina rutinas básicas para cada jefe: una reunión corta con su equipo cada semana y una conversación individual al mes con cada colaborador.","Capacite a jefes y supervisores en dar retroalimentación y orientar a su gente, y conecte las metas de cada persona con las de su área.","Incluya el desarrollo del equipo en la evaluación de los jefes y prepare líderes internos que acompañen a otros."]},
+ {id:"C",name:"Cultura de mejora",svc:"Mejora continua",reco:["Abra una forma sencilla para que su gente proponga mejoras (un buzón, un grupo de WhatsApp o una reunión mensual) y responda cada propuesta.","Enseñe a sus equipos una forma ordenada de resolver problemas, por ejemplo preguntar “por qué” hasta llegar a la causa, y úsela en problemas reales.","Reconozca y comparta las mejoras entre áreas, y mida cuántas se aplican y qué resultado dan."]}
 ];
+const buildDims = t => DIM_META.map(m => ({...m, q:QS[t][m.id]}));
 const LEVELS = [{n:1,name:"Inicial",min:1.0,text:"Las prácticas no existen o dependen de personas específicas."},{n:2,name:"En desarrollo",min:1.8,text:"Hay esfuerzos aislados, sin estándar ni seguimiento."},{n:3,name:"Definido",min:2.6,text:"Las prácticas están definidas, pero no se cumplen de forma consistente."},{n:4,name:"Gestionado",min:3.4,text:"Las prácticas se cumplen, se miden y se les da seguimiento."},{n:5,name:"Optimizado",min:4.2,text:"La mejora es parte de la forma de trabajar y se sostiene sola."}];
 const TIE_ORDER = ["K","P","G","C","L"];
-const answers = {}; let step = 0; const startedAt = Date.now();
+const answers = {}; let step = 0; let tier = 0; let DIMS = []; let steps = ["intro","profile"]; const startedAt = Date.now();
 const $ = id => document.getElementById(id);
 const r1 = v => Math.round(v * 10) / 10;
 const levelOf = v => LEVELS.filter(l => r1(v) >= l.min).at(-1);
-const steps = ["intro","profile","dim0","dim1","dim2","dim3","dim4","result"];
+const mins = () => Math.max(1, Math.round((Date.now() - startedAt) / 60000));
+function setTier(t){
+  tier = t; DIMS = t === 3 ? [] : buildDims(t);
+  steps = t === 3 ? ["intro","profile","explore","done"] : ["intro","profile", ...DIMS.map((_, i) => "dim" + i), "result"];
+}
 
 $("scaleLegend").append(...SCALE.map(([v,l,d]) => { const el = document.createElement("div"); el.innerHTML = `<b>${v}</b><span><strong>${l}:</strong> ${d}</span>`; return el; }));
+const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA"); $("c-fecha").min = tomorrow;
 
 function show(){
   const s = steps[step];
-  ["s-intro","s-profile","s-dim","s-result","s-send"].forEach(id => $(id).hidden = true);
+  ["s-intro","s-profile","s-dim","s-explore","s-result","s-done","s-send"].forEach(id => $(id).hidden = true);
   if (s === "intro") $("s-intro").hidden = false;
   else if (s === "profile") $("s-profile").hidden = false;
+  else if (s === "explore") $("s-explore").hidden = false;
+  else if (s === "done") { $("s-done").hidden = false; $("s-send").hidden = false; renderDone(); }
   else if (s === "result") { $("s-result").hidden = false; $("s-send").hidden = false; renderResult(); }
   else renderDim(Number(s.slice(3)));
-  $("bar").style.width = `${Math.round(step / (steps.length - 1) * 100)}%`;
-  $("steplabel").textContent = s === "intro" ? "Inicio" : s === "profile" ? "Paso 1 de 6 · Sus datos" : s === "result" ? "Resultado" : `Paso ${Number(s.slice(3)) + 2} de 6 · ${DIMS[Number(s.slice(3))].name}`;
+  const total = tier ? steps.length - 1 : 7;
+  $("bar").style.width = `${Math.round(step / total * 100)}%`;
+  const n = tier === 3 ? 2 : DIMS.length + 1;
+  $("steplabel").textContent = s === "intro" ? "Inicio" : s === "profile" ? (tier ? `Paso 1 de ${n} · Sus datos` : "Paso 1 · Sus datos") : s === "explore" ? "Paso 2 de 2 · Su empresa" : s === "done" ? "Solicitud enviada" : s === "result" ? "Resultado" : `Paso ${Number(s.slice(3)) + 2} de ${n} · ${DIMS[Number(s.slice(3))].name}`;
   window.scrollTo({top:0});
 }
 
 function renderDim(i){
   const d = DIMS[i]; $("s-dim").hidden = false; $("err-dim").textContent = ""; $("feedbackField").hidden = i !== DIMS.length - 1;
   $("dimNext").textContent = i === DIMS.length - 1 ? "Ver mi resultado" : "Continuar";
-  $("dimCount").textContent = `Dimensión ${i + 1} de 5`; $("dimTitle").textContent = d.name;
+  $("dimCount").textContent = `Área ${i + 1} de ${DIMS.length}`; $("dimTitle").textContent = d.name;
   const box = $("questions"); box.innerHTML = "";
   d.q.forEach((text, k) => {
     const qid = `${d.id}${k + 1}`; const wrap = document.createElement("div"); wrap.className = "q";
@@ -205,13 +258,21 @@ function renderDim(i){
 
 $("start").addEventListener("click", () => { step = 1; show(); });
 document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => { step = Math.max(0, step - 1); show(); }));
+$("f-size").addEventListener("change", () => {
+  const t = TIER_OF[$("f-size").value] || 0;
+  $("sizeNote").hidden = t !== 3; $("field-scope").hidden = t !== 2;
+  $("lbl-phone").textContent = t === 3 ? "Teléfono o WhatsApp" : "Teléfono (opcional)";
+});
 $("profileNext").addEventListener("click", () => {
-  const req = ["f-name","f-email","f-company","f-role","f-sector","f-size","f-scope"];
+  const t = TIER_OF[$("f-size").value];
+  const req = ["f-size","f-name","f-email","f-company","f-role","f-sector"]; if (t === 2) req.push("f-scope");
   const missing = req.filter(id => !$(id).value.trim());
   if (missing.length) { $("err-profile").textContent = "Complete los campos obligatorios para continuar."; $(missing[0]).focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("f-email").value.trim())) { $("err-profile").textContent = "Revise el correo: parece incompleto."; $("f-email").focus(); return; }
-  if ($("f-phone").value.trim() && $("f-phone").value.replace(/\D/g,"").length < 8) { $("err-profile").textContent = "Revise el teléfono: debe tener al menos 8 dígitos."; $("f-phone").focus(); return; }
-  if (!$("f-consent").checked) { $("err-profile").textContent = "Marque la autorización para poder preparar su informe."; return; }
+  const ph = $("f-phone").value.trim();
+  if ((t === 3 || ph) && ph.replace(/\D/g,"").length < 8) { $("err-profile").textContent = t === 3 ? "Escriba un teléfono o WhatsApp válido (mínimo 8 dígitos) para poder confirmarle la cita." : "Revise el teléfono: debe tener al menos 8 dígitos."; $("f-phone").focus(); return; }
+  if (!$("f-consent").checked) { $("err-profile").textContent = "Marque la autorización para continuar."; return; }
+  if (t !== tier) { Object.keys(answers).forEach(k => delete answers[k]); setTier(t); }
   $("err-profile").textContent = ""; step = 2; show();
 });
 $("dimNext").addEventListener("click", () => {
@@ -219,6 +280,13 @@ $("dimNext").addEventListener("click", () => {
   const missing = d.q.map((_, k) => `${d.id}${k + 1}`).filter(id => !answers[id]);
   if (missing.length) { $("err-dim").textContent = `Falta responder ${missing.length === 1 ? "1 afirmación" : missing.length + " afirmaciones"}.`; return; }
   step += 1; show();
+});
+$("exploreNext").addEventListener("click", () => {
+  const req = ["x-giro","x-mandos","x-sedes","x-pre","x-exp","c-fecha","c-hora","c-modo"];
+  const missing = req.filter(id => !$(id).value.trim());
+  if (missing.length) { $("err-explore").textContent = "Complete los campos obligatorios para solicitar la cita."; $(missing[0]).focus(); return; }
+  if ($("c-fecha").value < tomorrow) { $("err-explore").textContent = "Elija una fecha a partir de mañana."; $("c-fecha").focus(); return; }
+  $("err-explore").textContent = ""; step += 1; show();
 });
 
 function compute(){
@@ -235,7 +303,8 @@ function renderResult(){
   $("resWho").textContent = `${name} · ${company}`;
   $("resIndex").textContent = `${res.index}/100`;
   $("resLevel").textContent = `${res.level.n} · ${res.level.name}`;
-  $("resLevelText").textContent = `Su organización está en el nivel ${res.level.n}, ${res.level.name}: ${res.level.text.charAt(0).toLowerCase() + res.level.text.slice(1)}`;
+  $("resLevelText").textContent = `Su empresa está en el nivel ${res.level.n}, ${res.level.name}: ${res.level.text.charAt(0).toLowerCase() + res.level.text.slice(1)}`;
+  $("resHint").textContent = tier === 1 ? "Este resultado es orientativo: se basa en 10 afirmaciones. En una conversación con nuestro equipo podemos afinarlo y priorizar por dónde empezar." : "Este informe se genera con las reglas del modelo de madurez de Almenara. En la versión final, nuestro equipo lo revisa antes de enviarlo.";
   const tb = $("dimRows"); tb.innerHTML = "";
   res.dims.forEach(d => { const tr = document.createElement("tr"); const critical = d.level.n <= res.level.n - 2;
     const td1 = document.createElement("td"); td1.textContent = d.name; if (critical) { const p = document.createElement("span"); p.className = "pill"; p.textContent = "Brecha crítica"; td1.append(p); }
@@ -245,11 +314,21 @@ function renderResult(){
   drawRadar(res);
   const ol = $("recos"); ol.innerHTML = "";
   const items = res.allTop
-    ? [["Sostener el resultado","Programe auditorías internas periódicas para que las prácticas no se deterioren.","Mejora continua"],["Compararse con los mejores","Compare sus indicadores con referentes de su sector para encontrar el siguiente nivel.","Medición y gestión de KPIs"],["Formar facilitadores internos","Forme personas que acompañen la mejora en cada área sin depender de apoyo externo.","Coaching y desarrollo de liderazgo"]]
-    : res.top3.map(d => { const band = d.level.n <= 2 ? 0 : d.level.n === 3 ? 1 : 2; return [`${d.name} (nivel ${d.level.n})`, `${d.reco.at(band)} Su respuesta más baja en esta dimensión fue: «${d.lowQ}»`, d.svc]; });
+    ? [["Sostener el resultado","Programe revisiones internas periódicas para que las buenas prácticas no se pierdan.","Mejora continua"],["Compararse con los mejores","Compare sus cifras con las de otras empresas de su sector para encontrar el siguiente nivel.","Medición y gestión de KPIs"],["Formar facilitadores internos","Prepare personas que acompañen la mejora en cada área sin depender de apoyo externo.","Coaching y desarrollo de liderazgo"]]
+    : res.top3.map(d => { const band = d.level.n <= 2 ? 0 : d.level.n === 3 ? 1 : 2; return [`${d.name} (nivel ${d.level.n})`, `${d.reco.at(band)} Su respuesta más baja en esta área fue: «${d.lowQ}»`, d.svc]; });
   items.forEach(([t, body, svc]) => { const li = document.createElement("li"); const h = document.createElement("h3"); h.textContent = t; const p = document.createElement("p"); p.textContent = body; const s = document.createElement("p"); s.className = "svc"; s.textContent = `Servicio relacionado: ${svc}`; li.append(h, p, s); ol.append(li); });
-  buildSummary(res);
-  sendToSheet(res);
+  refreshSummary(res);
+  sendResult(res);
+}
+
+function renderDone(){
+  const fecha = new Date($("c-fecha").value + "T12:00:00").toLocaleDateString("es-GT", {weekday:"long", day:"numeric", month:"long"});
+  $("doneName").textContent = $("f-name").value.trim().split(" ")[0];
+  $("doneReq").textContent = `${fecha}, ${$("c-hora").value.toLowerCase()}, por ${$("c-modo").value.toLowerCase()}.`;
+  const links = $("doneLinks"); links.innerHTML = "";
+  if (BOOKING_URL) { const a = document.createElement("a"); a.className = "btn"; a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Elegir hora en nuestro calendario"; links.append(a); }
+  if (WHATSAPP) { const a = document.createElement("a"); a.className = "btn ghost"; a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, solicité una cita de Almenara Consulting desde la autoevaluación.")}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Escribirnos por WhatsApp"; links.append(a); }
+  refreshSummary(); sendAppointment();
 }
 
 function drawRadar(res){
@@ -271,39 +350,56 @@ function drawRadar(res){
   el("text", {x:52, y:408, "font-size":12, fill:c("--muted")}, `Promedio global (${r1(res.avg).toFixed(1)})`);
 }
 
-function buildSummary(res){
-  const mins = Math.max(1, Math.round((Date.now() - startedAt) / 60000));
-  const lines = ["AUTOEVALUACIÓN ALMENARA (PRUEBA)", `Fecha: ${new Date().toLocaleDateString("es-GT")}`, `Duración aproximada: ${mins} min`, "",
-    `Nombre: ${$("f-name").value.trim()}`, `Correo: ${$("f-email").value.trim()}`, `Teléfono: ${$("f-phone").value.trim() || "-"}`, `Empresa: ${$("f-company").value.trim()}`,
-    `Cargo: ${$("f-role").value}`, `Sector: ${$("f-sector").value}`, `Colaboradores: ${$("f-size").value}`, `Evalúa: ${$("f-scope").value}`, `Reto: ${$("f-challenge").value.trim() || "-"}`, "",
-    "RESPUESTAS", ...DIMS.map(d => `${d.name}: ${d.q.map((_, k) => `${d.id}${k + 1}=${answers[`${d.id}${k + 1}`]}`).join(" ")}`), "",
-    "RESULTADO", `Índice global: ${res.index}/100 · Nivel ${res.level.n} ${res.level.name}`, ...res.dims.map(d => `${d.name}: ${r1(d.avg).toFixed(1)} (nivel ${d.level.n})`),
-    `Prioridades: ${res.allTop ? "todas en nivel 5" : res.top3.map(d => d.name).join(", ")}`, "", `Comentarios: ${$("f-feedback").value.trim() || "-"}`];
+
+function profileLines(){ return [`Nombre: ${$("f-name").value.trim()}`, `Correo: ${$("f-email").value.trim()}`, `Teléfono: ${$("f-phone").value.trim() || "-"}`, `Empresa: ${$("f-company").value.trim()}`, `Cargo: ${$("f-role").value}`, `Sector: ${$("f-sector").value}`, `Colaboradores: ${$("f-size").value}`]; }
+function refreshSummary(res){
+  const head = ["AUTOEVALUACIÓN ALMENARA (PRUEBA)", `Ruta: ${TABS[tier]}`, `Fecha: ${new Date().toLocaleDateString("es-GT")}`, `Duración aproximada: ${mins()} min`, ""];
+  let lines;
+  if (tier === 3) {
+    lines = [...head, ...profileLines(), "", "SOBRE LA EMPRESA", `A qué se dedica: ${$("x-giro").value.trim()}`, `Gerentes o supervisores: ${$("x-mandos").value}`, `Lugares donde opera: ${$("x-sedes").value}`, `Lo que más le preocupa: ${$("x-pre").value}`, `Proyectos de mejora previos: ${$("x-exp").value}`, `Detalle: ${$("x-detalle").value.trim() || "-"}`, "", "CITA SOLICITADA", `Fecha: ${$("c-fecha").value}`, `Horario: ${$("c-hora").value}`, `Modalidad: ${$("c-modo").value}`];
+  } else {
+    res = res || compute();
+    lines = [...head, ...profileLines(), `Evalúa: ${tier === 2 ? $("f-scope").value : "-"}`, `Reto: ${$("f-challenge").value.trim() || "-"}`, "",
+      "RESPUESTAS", ...DIMS.map(d => `${d.name}: ${d.q.map((_, k) => `${d.id}${k + 1}=${answers[`${d.id}${k + 1}`]}`).join(" ")}`), "",
+      "RESULTADO", `Índice global: ${res.index}/100 · Nivel ${res.level.n} ${res.level.name}`, ...res.dims.map(d => `${d.name}: ${r1(d.avg).toFixed(1)} (nivel ${d.level.n})`),
+      `Prioridades: ${res.allTop ? "todas en nivel 5" : res.top3.map(d => d.name).join(", ")}`, "", `Comentarios: ${$("f-feedback").value.trim() || "-"}`];
+  }
   $("summary").value = lines.join("\n");
 }
+
+function basePayload(){
+  return {Fecha:new Date().toLocaleString("es-GT"), Duracion_min:mins(), Tier:tier, Tab:TABS[tier],
+    Nombre:$("f-name").value.trim(), Correo:$("f-email").value.trim(), Telefono:$("f-phone").value.trim(), Empresa:$("f-company").value.trim(),
+    Cargo:$("f-role").value, Sector:$("f-sector").value, Colaboradores:$("f-size").value, website:$("f-website").value};
+}
 let sent = false;
-async function sendToSheet(res){
+async function send(payload, okMsg){
   if (sent) return;
   const showCopy = msg => { $("sendMsg").textContent = msg; $("copyBox").hidden = false; };
   if (!SHEETS_URL) { showCopy(""); return; }
-  const payload = {Fecha:new Date().toLocaleString("es-GT"), Duracion_min:Math.max(1, Math.round((Date.now() - startedAt) / 60000)),
-    Nombre:$("f-name").value.trim(), Correo:$("f-email").value.trim(), Telefono:$("f-phone").value.trim(), Empresa:$("f-company").value.trim(),
-    Cargo:$("f-role").value, Sector:$("f-sector").value, Colaboradores:$("f-size").value, Evalua:$("f-scope").value, Reto:$("f-challenge").value.trim(),
-    Indice:res.index, Nivel:`${res.level.n} ${res.level.name}`, Prioridades:res.allTop ? "Todas en nivel 5" : res.top3.map(d => d.name).join(", "),
-    Comentarios:$("f-feedback").value.trim(), website:$("f-website").value};
+  $("sendMsg").textContent = "Enviando…";
+  try {
+    await fetch(SHEETS_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    sent = true; $("sendMsg").textContent = okMsg;
+  } catch (e) {
+    showCopy("No pudimos enviar la información automáticamente. Cópiela y envíela a quien le compartió esta prueba.");
+  }
+}
+function sendResult(res){
+  const payload = {...basePayload(), Evalua:tier === 2 ? $("f-scope").value : "", Reto:$("f-challenge").value.trim(),
+    Indice:res.index, Nivel:`${res.level.n} ${res.level.name}`, Prioridades:res.allTop ? "Todas en nivel 5" : res.top3.map(d => d.name).join(", "), Comentarios:$("f-feedback").value.trim()};
   Object.assign(payload, answers);
   const keys = {P:"Procesos",K:"KPIs",G:"Proyectos",L:"Liderazgo",C:"Cultura"};
   res.dims.forEach(d => { payload[keys[d.id]] = r1(d.avg); });
-  $("sendMsg").textContent = "Enviando sus respuestas…";
-  try {
-    await fetch(SHEETS_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
-    sent = true; $("sendMsg").textContent = "Listo: sus respuestas llegaron a Almenara Consulting. Gracias por participar.";
-  } catch (e) {
-    showCopy("No pudimos enviar sus respuestas automáticamente. Cópielas y envíelas a quien le compartió esta prueba.");
-  }
+  return send(payload, "Listo: sus respuestas llegaron a Almenara Consulting. Gracias por participar.");
+}
+function sendAppointment(){
+  const payload = {...basePayload(), Giro:$("x-giro").value.trim(), Mandos:$("x-mandos").value, Sedes:$("x-sedes").value, Preocupacion:$("x-pre").value, Experiencia:$("x-exp").value, Detalle:$("x-detalle").value.trim(),
+    Cita_fecha:$("c-fecha").value, Cita_horario:$("c-hora").value, Cita_modalidad:$("c-modo").value};
+  return send(payload, "Listo: recibimos su solicitud de cita.");
 }
 $("copy").addEventListener("click", async () => {
-  buildSummary(compute());
+  refreshSummary();
   try { await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent = "Copiado. Péguelo en un correo o mensaje."; }
   catch (e) { $("summary").focus(); $("summary").select(); $("copyMsg").textContent = "No se pudo copiar automáticamente: el texto quedó seleccionado, cópielo manualmente."; }
 });
