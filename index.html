@@ -6,7 +6,7 @@
 <!-- Página interna: quitar esta línea al publicar -->
 <meta name="robots" content="noindex, nofollow">
 <title>Andeya Consulting | Operaciones, calidad e indicadores</title>
-<meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Diagnóstico operativo, WFM, calidad y auditoría, Lean Six Sigma y PMO de transformación.">
+<meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Autoevaluación gratuita, diagnóstico exprés, proyectos de mejora y tableros de indicadores.">
 <meta property="og:title" content="Andeya Consulting">
 <meta property="og:description" content="Hacemos visible el camino a la excelencia. Consultoría en operaciones, calidad e indicadores en Guatemala.">
 <meta property="og:type" content="website">
@@ -60,7 +60,7 @@ h1{font-size:clamp(2.4rem,5vw,3.75rem)}
 h2{font-size:clamp(1.9rem,3.4vw,2.7rem)}
 h3{font-size:1.12rem;font-weight:600;letter-spacing:-.005em}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--brand);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
-.eyebrow::before{content:"";width:22px;height:2px;background:var(--oro)}
+
 .lead{font-size:1.15rem;color:var(--muted);max-width:640px}
 section{padding:104px 0}
 .section-head{max-width:720px;margin-bottom:56px}
@@ -114,16 +114,17 @@ footer .brand img{width:44px}
 .problem p{color:var(--muted);margin-top:10px;font-size:.98rem}
 
 /* Servicios */
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-.service{background:#fff;padding:32px 26px 34px;transition:background .25s}
-.service:hover{background:var(--vino-tint)}
-.service .idx{font-size:.78rem;font-weight:600;letter-spacing:.12em;color:var(--oro);display:block;margin-bottom:20px}
-.service p{font-size:.94rem;color:var(--muted);margin-top:10px}
-.service.entry{background:var(--vino);}
-.service.entry h3{color:#fff}
-.service.entry p{color:rgba(255,255,255,.8)}
-.service.entry .idx{color:var(--oro-light)}
-.service.entry:hover{background:var(--vino-dark)}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.service{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px 28px;display:flex;flex-direction:column}
+.service .idx{font-size:.78rem;font-weight:600;letter-spacing:.12em;color:var(--oro);display:flex;align-items:center;gap:10px;height:24px;margin-bottom:16px}
+.service .free{font-size:.68rem;letter-spacing:.1em;color:var(--vino);border:1px solid var(--vino);border-radius:999px;padding:2px 9px}
+.service .q{font-size:.95rem;font-style:italic;color:var(--vino);margin-top:8px}
+.service p{font-size:.94rem;color:var(--muted);margin-top:12px}
+.service .get{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.9rem;color:var(--ink)}
+.service .get b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);margin-bottom:4px}
+.service .time{margin-top:auto;padding-top:18px;font-size:.82rem;font-weight:600;color:var(--vino)}
+.service .go{margin-top:auto;padding-top:18px;font-size:.88rem;font-weight:600;color:var(--vino)}
+.services-note{margin-top:24px;font-size:.92rem;color:var(--muted);max-width:760px}
 
 /* Sectores */
 .tabs{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
@@ -141,8 +142,8 @@ footer .brand img{width:44px}
 .panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .panel-grid h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
 .panel-grid p{font-size:.97rem}
-.entry-product{margin-top:32px;padding:20px 24px;background:var(--vino-tint);border-radius:12px;display:flex;gap:16px;align-items:flex-start}
-.entry-product .tag{flex-shrink:0;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:var(--vino);color:#fff;padding:5px 10px;border-radius:999px;margin-top:3px}
+.entry-product{margin-top:32px;padding:20px 24px;background:var(--vino-tint);border-radius:12px}
+.entry-product h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);margin-bottom:6px}
 .entry-product p{color:var(--ink);font-size:.97rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
 .chip{font-size:.8rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
@@ -156,14 +157,11 @@ footer .brand img{width:44px}
 .result .who{display:block;margin-top:16px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .note{margin-top:28px;font-size:.88rem;color:var(--muted);max-width:760px}
 
-/* Método */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:step}
-.step{position:relative;padding-top:56px}
-.step::before{counter-increment:step;content:"0" counter(step);position:absolute;top:0;left:0;font-family:var(--serif);font-size:1.15rem;color:var(--vino);width:40px;height:40px;border:1px solid var(--vino);border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;z-index:1}
-.step::after{content:"";position:absolute;top:20px;left:40px;right:-28px;height:1px;background:var(--line)}
-.step:last-child::after{display:none}
-.step p{color:var(--muted);font-size:.95rem;margin-top:10px}
-.step .time{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:600;color:var(--oro);letter-spacing:.04em}
+/* Método: principios */
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.principle{padding:30px 0 0;border-top:2px solid var(--vino)}
+.principle .num{font-family:var(--serif);color:var(--oro);font-size:1.1rem;margin-bottom:12px;display:block}
+.principle p{color:var(--muted);margin-top:10px;font-size:.98rem}
 
 /* Propósito */
 .purpose{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
@@ -187,7 +185,7 @@ footer .brand img{width:44px}
 .person p{font-size:.94rem;color:var(--muted)}
 .creds{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:6px}
 .creds li{font-size:.86rem;padding-left:18px;position:relative;color:var(--text)}
-.creds li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--oro)}
+.creds li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--oro)}
 .person .li{display:inline-flex;margin-top:18px;font-size:.88rem;font-weight:600;color:var(--vino);text-decoration:none}
 .person .li:hover{text-decoration:underline}
 .trajectory{margin-top:48px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;color:var(--muted);font-size:.9rem}
@@ -298,7 +296,7 @@ body.single #contacto{padding-bottom:40px!important}
         <div class="hero-stats">
           <div class="hero-stat"><b>27+</b><span>años de experiencia combinada en operaciones globales y transformación</span></div>
           <div class="hero-stat"><b>3</b><span>regiones atendidas en nuestra trayectoria: LATAM, EMEA y APAC</span></div>
-          <div class="hero-stat"><b>8</b><span>servicios que empiezan con un diagnóstico y una hoja de ruta de 90 días</span></div>
+          <div class="hero-stat"><b>4</b><span>servicios, desde una autoevaluación gratuita hasta un tablero mensual de indicadores</span></div>
         </div>
       </div>
     </div>
@@ -337,51 +335,40 @@ body.single #contacto{padding-bottom:40px!important}
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Servicios</span>
-      <h2>Ocho servicios, una misma disciplina</h2>
-      <p class="lead">Todo empieza con un diagnóstico. A partir de lo que encontramos, proponemos solo los servicios que su operación necesita.</p>
+      <h2>Cuatro servicios, un mismo camino</h2>
+      <p class="lead">Cada servicio responde una pregunta concreta y termina en un resultado que se puede medir. Puede empezar por cualquiera y seguir al siguiente cuando haya confianza.</p>
     </div>
     <div class="services reveal">
-      <article class="service entry">
-        <span class="idx">01 · PUERTA DE ENTRADA</span>
-        <h3>Diagnóstico operativo</h3>
-        <p>Evaluación sin calificación de procesos, calidad, capacidad e indicadores, con una hoja de ruta de 90 días.</p>
+      <article class="service">
+        <span class="idx">01 <span class="free">GRATIS</span></span>
+        <h3>Autoevaluación</h3>
+        <p class="q">¿Qué de lo que vivo tiene nombre y tiene arreglo?</p>
+        <p>Reconoce los síntomas de su operación, estima cuánto le cuestan y mide cómo trabaja hoy su empresa.</p>
+        <a class="go" href="autoevaluacion.html">Hacer la autoevaluación →</a>
       </article>
       <article class="service">
         <span class="idx">02</span>
-        <h3>Planificación y capacidad</h3>
-        <p>Pronóstico de demanda, cálculo de personal, horarios y gestión intradía (WFM).</p>
+        <h3>Diagnóstico exprés</h3>
+        <p class="q">¿Dónde se me van el dinero y el tiempo?</p>
+        <p>Elegimos un proceso crítico, lo mapeamos, medimos una semana de trabajo real y cuantificamos el desperdicio y la capacidad.</p>
+        <span class="time">1 a 2 semanas</span>
       </article>
       <article class="service">
         <span class="idx">03</span>
-        <h3>Calidad y auditoría</h3>
-        <p>Estándares, auditorías internas, calibración y planes de acción a 30, 60 y 90 días.</p>
+        <h3>Proyecto de mejora</h3>
+        <p class="q">¿Cómo lo arreglo y lo dejo funcionando?</p>
+        <p>Con su equipo atacamos la causa raíz, rediseñamos el proceso, probamos un piloto y lo estandarizamos.</p>
+        <span class="time">6 a 8 semanas</span>
       </article>
       <article class="service">
         <span class="idx">04</span>
-        <h3>Mejora de procesos</h3>
-        <p>Lean Six Sigma: mapeo, análisis de causa raíz, rediseño y controles.</p>
-      </article>
-      <article class="service">
-        <span class="idx">05</span>
-        <h3>Indicadores y experiencia del cliente</h3>
-        <p>Glosario de KPI, tableros, CSAT y NPS, y revisiones trimestrales de negocio (QBR).</p>
-      </article>
-      <article class="service">
-        <span class="idx">06</span>
-        <h3>PMO de transformación</h3>
-        <p>Gobierno de programas, gestión de riesgos y dependencias, y casos de negocio.</p>
-      </article>
-      <article class="service">
-        <span class="idx">07</span>
-        <h3>Formación y competencias</h3>
-        <p>Programas para supervisores, coaching y evaluación de conocimientos.</p>
-      </article>
-      <article class="service">
-        <span class="idx">08</span>
-        <h3>Contratos de outsourcing</h3>
-        <p>SOW, acuerdos de nivel de servicio (SLA), seguimiento de proveedores y QBR.</p>
+        <h3>Tablero y rutina mensual</h3>
+        <p class="q">¿Cómo sé que sigue funcionando?</p>
+        <p>Definimos de 5 a 8 indicadores con una sola definición, armamos un tablero sencillo e instalamos una reunión mensual de 60 minutos para decidir.</p>
+        <span class="time">Mínimo 6 meses</span>
       </article>
     </div>
+    <p class="services-note reveal">Cada servicio se puede contratar por separado. Las condiciones comerciales se comparten después de la primera conversación, cuando ya entendemos el problema.</p>
   </div>
 </section>
 
@@ -409,8 +396,7 @@ body.single #contacto{padding-bottom:40px!important}
           <div><h4>El reto</h4><p>Varios canales (teléfono, WhatsApp, chat, redes) sin un modelo común, picos de temporada y quejas que llegan a la gerencia sin datos para atacar la causa.</p></div>
           <div><h4>Lo que podemos aportar</h4><p>Ordenamos la atención como un centro de contacto profesional: capacidad para los picos, calidad constante en todos los canales e indicadores que explican por qué se queja el cliente.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de experiencia del cliente, con mapa de canales, capacidad y causas principales de queja.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
+        <div class="entry-product"><h4>Cómo empezamos</h4><p>Diagnóstico exprés del proceso de atención que más quejas genera: canales, capacidad y causas principales.</p></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
@@ -420,8 +406,7 @@ body.single #contacto{padding-bottom:40px!important}
           <div><h4>El reto</h4><p>Metas de recuperación y atención sin una planificación por franja horaria, presión regulatoria por calidad y trazabilidad, y proveedores de outsourcing difíciles de medir.</p></div>
           <div><h4>Lo que podemos aportar</h4><p>Conectamos la operación con el riesgo y las finanzas: más recuperación y mejor servicio por quetzal invertido, con procesos documentados que resisten una auditoría.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de cobranza y atención, con línea base de productividad, capacidad y calidad.</p></div>
-        <div class="chips"><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">Contratos de outsourcing</span></div>
+        <div class="entry-product"><h4>Cómo empezamos</h4><p>Diagnóstico exprés de un proceso de cobranza o atención, con línea base de productividad, capacidad y calidad.</p></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
@@ -431,8 +416,7 @@ body.single #contacto{padding-bottom:40px!important}
           <div><h4>El reto</h4><p>Procesos distintos por país o por área, un volumen de tareas difícil de planificar y una casa matriz que pide ahorros y métricas comparables.</p></div>
           <div><h4>Lo que podemos aportar</h4><p>Estandarizamos cómo trabaja el centro, medimos su capacidad real y convertimos las mejoras en ahorros que se pueden demostrar a la casa matriz.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de procesos de un área, por ejemplo cuentas por pagar o nómina, con tiempos, pasos y capacidad.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
+        <div class="entry-product"><h4>Cómo empezamos</h4><p>Diagnóstico exprés de un proceso, por ejemplo cuentas por pagar o nómina, con tiempos, pasos y capacidad.</p></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
@@ -442,8 +426,7 @@ body.single #contacto{padding-bottom:40px!important}
           <div><h4>El reto</h4><p>Alta demanda ciudadana con recursos limitados, metas de modernización y satisfacción sin una forma clara de medirlas, y muchas instituciones y plazos que coordinar.</p></div>
           <div><h4>Lo que podemos aportar</h4><p>Llevamos a la atención ciudadana la disciplina de los mejores centros de contacto: trámites más simples, equipos bien dimensionados y resultados que se pueden reportar.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico de atención ciudadana de 4 a 6 semanas.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Mejora de procesos</span><span class="chip">Indicadores</span><span class="chip">PMO de transformación</span></div>
+        <div class="entry-product"><h4>Cómo empezamos</h4><p>Diagnóstico exprés de un trámite o servicio de atención ciudadana, con tiempos, capacidad y puntos de espera.</p></div>
       </div>
 
       <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
@@ -453,8 +436,7 @@ body.single #contacto{padding-bottom:40px!important}
           <div><h4>El reto</h4><p>Crecieron más rápido que sus procesos. Sus clientes exigen niveles de servicio, reportes y auditorías, pero no tienen un equipo dedicado de WFM ni de calidad.</p></div>
           <div><h4>Lo que podemos aportar</h4><p>La planificación, la calidad y la gestión de cuentas de un operador global, sin el costo de armar un centro de expertos propio.</p></div>
         </div>
-        <div class="entry-product"><span class="tag">Inicio</span><p>Diagnóstico operativo de 3 a 4 semanas sobre una o dos cuentas.</p></div>
-        <div class="chips"><span class="chip">Diagnóstico</span><span class="chip">Planificación</span><span class="chip">Calidad y auditoría</span><span class="chip">Indicadores</span><span class="chip">Formación</span></div>
+        <div class="entry-product"><h4>Cómo empezamos</h4><p>Diagnóstico exprés de una cuenta o línea de servicio, con planificación, calidad y capacidad.</p></div>
       </div>
     </div>
   </div>
@@ -465,29 +447,24 @@ body.single #contacto{padding-bottom:40px!important}
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Cómo trabajamos</span>
-      <h2>Del diagnóstico a una mejora que se sostiene</h2>
-      <p class="lead">Cada fase termina con un entregable concreto y un resultado medible antes de pasar a la siguiente.</p>
+      <h2>Tres principios en cada proyecto</h2>
+      <p class="lead">Una empresa no compra “madurez operativa”: compra resolver algo que le duele. Por eso cada trabajo parte de lo que usted ya vive, lo mide con datos reales y deja una rutina para que se mantenga.</p>
     </div>
-    <div class="steps">
-      <div class="step reveal">
-        <h3>Diagnosticar</h3>
-        <p>Revisamos procesos, calidad, capacidad e indicadores sin calificar a su equipo. Entregamos hallazgos priorizados por impacto.</p>
-        <span class="time">3 a 6 semanas</span>
+    <div class="principles">
+      <div class="principle reveal">
+        <span class="num">01</span>
+        <h3>Medimos antes de arreglar</h3>
+        <p>Cada trabajo empieza con una línea base, para que el resultado se vea en horas, quetzales o entregas a tiempo, y no en opiniones.</p>
       </div>
-      <div class="step reveal">
-        <h3>Diseñar</h3>
-        <p>Definimos estándares, glosario de KPI, modelo de planificación y una hoja de ruta de 90 días con responsables.</p>
-        <span class="time">Hoja de ruta de 90 días</span>
+      <div class="principle reveal">
+        <span class="num">02</span>
+        <h3>Trabajamos junto a su equipo</h3>
+        <p>No entregamos un informe para el librero: su gente participa y queda capacitada para sostener el cambio.</p>
       </div>
-      <div class="step reveal">
-        <h3>Implementar</h3>
-        <p>Acompañamos la puesta en marcha: herramientas, tableros, capacitación de líderes y gobierno del proyecto.</p>
-        <span class="time">Según alcance</span>
-      </div>
-      <div class="step reveal">
-        <h3>Sostener</h3>
-        <p>Auditorías, calibraciones y revisiones periódicas para que la mejora no dependa de nosotros ni de esfuerzos heroicos.</p>
-        <span class="time">Seguimiento mensual</span>
+      <div class="principle reveal">
+        <span class="num">03</span>
+        <h3>Cuidamos la capacidad antes de recortar</h3>
+        <p>Antes de contratar más personal o de reducirlo, revisamos cuánta capacidad se libera al eliminar esperas, reprocesos y pasos de más.</p>
       </div>
     </div>
   </div>
@@ -592,10 +569,7 @@ body.single #contacto{padding-bottom:40px!important}
         </div>
       </article>
     </div>
-    <div class="trajectory reveal">
-      <strong>Trayectoria en</strong>
-      <span>TELUS Digital</span><span>Teleperformance</span><span>Conduent</span><span>Xerox</span><span>Plástico Industrial, S.A.</span>
-    </div>
+    
   </div>
 </section>
 
@@ -611,10 +585,8 @@ body.single #contacto{padding-bottom:40px!important}
       <div class="contact-actions">
         <a href="autoevaluacion.html">
           <span>Autoevaluación gratuita<small>Conozca el nivel de madurez de su operación</small></span><span>→</span></a>
-        <a href="https://wa.me/50247684580?text=Hola%2C%20me%20interesa%20conversar%20sobre%20un%20diagn%C3%B3stico%20operativo." target="_blank" rel="noopener">
-          <span>WhatsApp<small>+502 4768-4580</small></span><span>→</span></a>
-        <a href="mailto:amonzon.p@gmail.com?subject=Consulta%20-%20Andeya%20Consulting">
-          <span>Correo<small>amonzon.p@gmail.com</small></span><span>→</span></a>
+        <a href="mailto:contacto@andeyaconsulting.com?subject=Consulta%20-%20Andeya%20Consulting">
+          <span>Correo<small>contacto@andeyaconsulting.com</small></span><span>→</span></a>
         <a href="https://www.linkedin.com/in/oscar-monzon-pineda" target="_blank" rel="noopener">
           <span>LinkedIn<small>Escríbanos por mensaje directo</small></span><span>→</span></a>
       </div>

@@ -61,11 +61,10 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 </style>
 <section class="card intro" id="s-intro">
   <h1>Autoevaluación de su empresa</h1>
-  <p>Responda unas afirmaciones sobre cómo funciona hoy su empresa. Al final verá su nivel, un gráfico por área y tres recomendaciones. Toma entre 3 y 10 minutos, según el tamaño de su empresa.</p>
-  <ul><li>Procesos</li><li>Resultados y datos</li><li>Proyectos</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
-  <p><strong>Cómo responder:</strong> indique qué tan cierta es cada frase en su empresa hoy, no cómo le gustaría que fuera. No hay respuestas buenas ni malas.</p>
-  <div class="scale" id="scaleLegend"></div>
-  <p class="note">Sus resultados aparecerán en esta misma página al responder la última pregunta.</p>
+  <p>Marque lo que ya vive en su empresa y vea qué área conviene mirar primero. Son tres partes cortas: situaciones que le pasan, cómo trabajan hoy y cuánto le afecta. Al final verá su nivel, un gráfico por área, las horas que cree perder y por dónde empezar.</p>
+  <ul><li>Procesos y capacidad</li><li>Resultados y datos</li><li>Cumplimiento y entregas</li><li>Liderazgo</li><li>Cultura de mejora</li></ul>
+  <p><strong>Cómo responder:</strong> piense en cómo funciona hoy su empresa, no en cómo le gustaría que fuera. No hay respuestas buenas ni malas.</p>
+  <p class="note">Toma entre 3 y 8 minutos, según el tamaño de su empresa. Sus resultados aparecerán en esta misma página al terminar.</p>
   <div class="actions"><span></span><button class="btn" id="start" type="button">Comenzar</button></div>
 </section>
 
@@ -88,7 +87,6 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
     <div class="field"><label for="f-role">Cargo</label><select id="f-role" required><option value="">Seleccione</option><option>Dirección general</option><option>Gerencia</option><option>Jefatura o supervisión</option><option>Analista o especialista</option><option>Otro</option></select></div>
     <div class="field"><label for="f-sector">Sector</label><select id="f-sector" required><option value="">Seleccione</option><option>Servicios</option><option>Comercio</option><option>Manufactura</option><option>Financiero</option><option>Tecnología</option><option>Sector público</option><option>Otro</option></select></div>
     <div class="field" id="field-scope" hidden><label for="f-scope">¿Qué evalúa?</label><select id="f-scope" required><option value="">Seleccione</option><option>Toda la organización</option><option>Un área específica</option></select></div>
-    <div class="field"><label for="f-challenge">Principal reto de su organización hoy (opcional)</label><textarea id="f-challenge" rows="2"></textarea></div>
     <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
     <label class="check"><input type="checkbox" id="f-consent"><span>Autorizo a Andeya Consulting a usar mis respuestas para preparar mi informe y contactarme sobre el resultado o la cita.</span></label>
   </div>
@@ -97,14 +95,15 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 </section>
 
 <section class="card" id="s-explore" hidden>
-  <h2>Cuéntenos de su empresa</h2>
-  <p class="hint">Cinco preguntas para conocer su negocio. No hay respuestas buenas ni malas y no suman puntaje.</p>
+  <h2>Conozcamos su empresa</h2>
+  <p class="hint">Unas preguntas para preparar la conversación. No hay respuestas buenas ni malas y no suman puntaje.</p>
   <div class="form">
     <div class="field"><label for="x-giro">¿A qué se dedica su empresa y qué producto o servicio vende?</label><input id="x-giro" required></div>
     <div class="field"><label for="x-mandos">¿Cuántos gerentes o supervisores tienen equipos a su cargo?</label><select id="x-mandos" required><option value="">Seleccione</option><option>1 a 5</option><option>6 a 15</option><option>16 a 30</option><option>Más de 30</option></select></div>
     <div class="field"><label for="x-sedes">¿En cuántos lugares opera (oficinas, plantas, tiendas)?</label><select id="x-sedes" required><option value="">Seleccione</option><option>Uno</option><option>2 a 5</option><option>Más de 5</option></select></div>
-    <div class="field"><label for="x-pre">¿Qué es lo que más le preocupa o quiere mejorar hoy?</label><select id="x-pre" required><option value="">Seleccione</option><option>Calidad y errores</option><option>Costos</option><option>Entregas a tiempo</option><option>Ventas y servicio al cliente</option><option>Rotación o desarrollo del personal</option><option>Falta de datos para decidir</option><option>Otro</option></select></div>
-    <div class="field"><label for="x-exp">¿Han hecho antes proyectos de mejora o usan un sistema de gestión?</label><select id="x-exp" required><option value="">Seleccione</option><option>No, nunca</option><option>Algo informal, sin sistema</option><option>Sí, con apoyo de un consultor</option><option>Sí, con un sistema o certificación formal</option></select></div>
+    <div class="field"><label for="x-pre">¿Qué es lo que más le preocupa hoy?</label><select id="x-pre" required><option value="">Seleccione</option></select></div>
+    <div class="field"><label for="x-horas">Sumando a todas las personas, ¿cuántas horas a la semana cree que se pierden en esperas, trabajo repetido, buscar información o apagar incendios?</label><select id="x-horas" required><option value="">Seleccione</option></select></div>
+    <div class="field"><label for="x-exp">¿Qué han hecho hasta ahora para resolverlo?</label><select id="x-exp" required><option value="">Seleccione</option></select></div>
     <div class="field"><label for="x-detalle">Cuéntenos algo más (opcional)</label><textarea id="x-detalle" rows="2"></textarea></div>
     <h3>Solicite su cita</h3>
     <div class="field"><label for="c-fecha">Día que le conviene</label><input id="c-fecha" type="date" required></div>
@@ -124,21 +123,22 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 </section>
 
 <style>
-.dimhead{display:grid;gap:4px}.dimhead .hint{margin:0}
+.dimhead{display:grid;gap:4px}.dimhead .hint{margin:0}.dimhead p.lead{margin:4px 0 0;color:var(--muted)}
 .q{border-top:1px solid var(--line);padding:16px 0 4px;display:grid;gap:10px}.q:first-of-type{border-top:0}
 .q legend{font-weight:500;padding:0}.q fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
-.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.opts.f4{grid-template-columns:repeat(4,1fr)}.opts.col{grid-template-columns:1fr}.opts.c3{grid-template-columns:repeat(3,1fr)}
 .opt input{position:absolute;opacity:0;pointer-events:none}
-.opt span{display:grid;place-items:center;gap:2px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 4px;cursor:pointer;min-height:58px;font-size:12px;line-height:1.2;color:var(--muted)}
+.opt span{display:grid;place-items:center;gap:2px;text-align:center;border:1px solid var(--line);border-radius:8px;padding:8px 6px;cursor:pointer;min-height:52px;font-size:13px;line-height:1.25;color:var(--muted)}
+.opts.col .opt span{place-items:center start;text-align:left;min-height:44px;padding:8px 12px;font-size:14px}
 .opt span b{font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
 .opt input:checked+span{border-color:var(--wine);background:var(--wine-soft);color:var(--ink)}.opt input:checked+span b{color:var(--wine)}
 .opt input:focus-visible+span{outline:2px solid var(--wine);outline-offset:2px}
-@media (max-width:480px){.opt span{font-size:10.5px;min-height:54px}}
+@media (max-width:480px){.opt span{font-size:11px;min-height:50px}.opts.col .opt span{font-size:14px}}
 </style>
 <section class="card" id="s-dim" hidden>
-  <div class="dimhead"><p class="hint" id="dimCount"></p><h2 id="dimTitle"></h2></div>
+  <div class="dimhead"><p class="hint" id="dimCount"></p><h2 id="dimTitle"></h2><p class="lead" id="dimLead"></p></div>
   <div id="questions"></div>
-  <div class="field" id="feedbackField" hidden style="margin-top:16px"><label for="f-feedback">Comentarios (opcional): ¿alguna afirmación fue confusa o difícil de responder?</label><textarea id="f-feedback" rows="3"></textarea></div>
+  <div class="field" id="feedbackField" hidden style="margin-top:16px"><label for="f-feedback">Comentarios (opcional): ¿alguna pregunta fue confusa o difícil de responder?</label><textarea id="f-feedback" rows="3"></textarea></div>
   <p class="err" id="err-dim" role="alert"></p>
   <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="dimNext">Continuar</button></div>
 </section>
@@ -146,25 +146,39 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <style>
 .result{display:grid;gap:20px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .kpi{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.kpi small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
-.kpi strong{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}
+.kpi strong{font-family:var(--display);font-size:28px;font-variant-numeric:tabular-nums}.kpi strong.sm{font-size:18px;line-height:1.25;display:block;margin-top:4px}
+.seg{display:inline-flex;border:1px solid var(--wine);border-radius:8px;overflow:hidden;justify-self:start}
+.seg button{border:0;background:transparent;color:var(--wine);padding:6px 14px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--wine);color:#fff}
 .radar{width:100%;max-width:520px;margin:0 auto;display:block}
-.dims{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dims td,.dims th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}.dims td:last-child,.dims th:last-child{text-align:right}
+.dims{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.dims td,.dims th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--wine-soft);color:var(--wine);margin-left:6px}
-.recos{display:grid;gap:14px;counter-reset:r;padding:0;margin:0;list-style:none}
-.recos li{border-left:3px solid var(--gold);padding:4px 0 4px 14px}.recos h3{font-size:18px}.recos p{margin:6px 0 0}.recos .svc{font-size:13px;color:var(--muted)}
+.sig{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.sig::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.sig.alta{color:#9C4A4C}.sig.media{color:var(--gold)}.sig.baja{color:var(--good)}
+.box{border:1px solid var(--line);border-radius:8px;padding:14px 16px}.box h3{font-size:17px;margin-bottom:6px}.box p{margin:0}
+.recos{display:grid;gap:14px;padding:0;margin:0;list-style:none}
+.recos li{border-left:3px solid var(--gold);padding:4px 0 4px 14px}.recos h3{font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recos dl{margin:8px 0 0;display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:15px}.recos dt{color:var(--gold);font-weight:600;font-size:14px}.recos dd{margin:0}
+@media (max-width:480px){.recos dl{grid-template-columns:1fr}.recos dd{margin-bottom:6px}}
+.cta{background:var(--wine-soft);border-left:4px solid var(--wine)}
 .sendbox textarea{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px}
 .ok{color:var(--good);font-size:14px;min-height:1em;margin:8px 0 0}
 </style>
 <section class="card result" id="s-result" hidden>
-  <div><p class="hint" id="resWho"></p><h2 id="resTitle">Su resultado</h2></div>
+  <div><p class="hint" id="resWho"></p><h2 id="resTitle">Su resultado</h2><p class="hint" id="resLead" style="margin-top:6px"></p></div>
   <div class="kpis">
-    <div class="kpi"><small>Índice global</small><strong id="resIndex">–</strong></div>
+    <div class="kpi"><small>Índice de madurez</small><strong id="resIndex">–</strong></div>
     <div class="kpi"><small>Nivel de madurez</small><strong id="resLevel">–</strong></div>
+    <div class="kpi"><small>Horas perdidas</small><strong class="sm" id="resHours">–</strong></div>
   </div>
-  <p id="resLevelText"></p>
-  <svg class="radar" id="radar" viewBox="-60 0 640 420" role="img" aria-label="Gráfico de radar por dimensión"></svg>
-  <table class="dims"><thead><tr><th>Área</th><th>Nivel</th><th>Puntaje (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
-  <div><h2>Sus tres prioridades</h2><ol class="recos" id="recos"></ol></div>
+  <p id="resLevelText" style="margin:0"></p>
+  <div class="seg" role="group" aria-label="Qué muestra el gráfico"><button type="button" data-mode="mad" aria-pressed="true">Madurez</button><button type="button" data-mode="sig" aria-pressed="false">Señales de dolor</button></div>
+  <p class="hint" id="rnote" style="margin:-8px 0 0"></p>
+  <svg class="radar" id="radar" viewBox="-60 0 640 420" role="img" aria-label="Gráfico de radar por área"></svg>
+  <table class="dims"><thead><tr><th>Área</th><th>Señales</th><th>Madurez (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
+  <div class="box" id="hoursBox"></div>
+  <div><h2 id="prioTitle">Por dónde empezar</h2><ol class="recos" id="recos" style="margin-top:12px"></ol></div>
+  <div class="box cta"><h3>Conversemos 30 minutos</h3><p>Revisamos sus respuestas y le mostramos cómo medir lo que más le preocupa con sus propios datos.</p><div class="actions" style="margin-top:12px"><a class="btn" id="ctaMail" href="mailto:contacto@andeyaconsulting.com">Escribirnos</a><span></span></div></div>
   <p class="hint" id="resHint"></p>
 </section>
 
@@ -172,7 +186,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   <h2>Sus respuestas</h2>
   <p class="ok" id="sendMsg" role="status"></p>
   <div id="copyBox" hidden>
-    <div class="actions"><span class="hint">Copie el resumen y envíelo por correo o WhatsApp a Andeya Consulting.</span><button class="btn" type="button" id="copy">Copiar respuestas</button></div>
+    <div class="actions"><span class="hint">Copie el resumen y envíelo por correo a Andeya Consulting.</span><button class="btn" type="button" id="copy">Copiar respuestas</button></div>
     <p class="ok" id="copyMsg" role="status"></p>
     <p class="hint" id="mailLine" hidden></p>
     <textarea id="summary" rows="10" readonly aria-label="Resumen de respuestas"></textarea>
@@ -182,50 +196,91 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 
 </div>
 <script>
-const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzm61BExlhCfD-uzHaS7O328XlwIMZV5wfAJfRwSR-pD-rJPtPuDaJcCMsqnnG_9M1L/exec"; // Pegue aquí la URL de la aplicación web de Apps Script (termina en /exec)
-const RESULTS_EMAIL = "amonzon.p@gmail.com"; // Opcional: correo que se muestra si el envío automático falla
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzm61BExlhCfD-uzHaS7O328XlwIMZV5wfAJfRwSR-pD-rJPtPuDaJcCMsqnnG_9M1L/exec"; // URL de la aplicación web de Apps Script (termina en /exec)
+const RESULTS_EMAIL = "contacto@andeyaconsulting.com"; // Correo que se muestra si el envío automático falla
 const BOOKING_URL = ""; // Opcional: enlace a su calendario de citas (Google Calendar, GoHighLevel, etc.)
-const WHATSAPP = "50247684580"; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
-const SCALE = [[1,"No es cierto","No lo hacemos o no lo tenemos"],[2,"Poco cierto","Pasa a veces o depende de la persona"],[3,"A medias","Lo tenemos, pero no siempre se cumple"],[4,"Bastante cierto","Casi siempre se cumple"],[5,"Totalmente cierto","Siempre se cumple y lo mejoramos"]];
+const WHATSAPP = ""; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
 const TABS = {1:"T1 Micro 1-10", 2:"T2 Pequena 11-80", 3:"T3 Mas de 80"};
 const TIER_OF = {"1 a 10":1, "11 a 80":2, "Más de 80":3};
-const QS = {
- 1:{
-  P:["En mi negocio sabemos cómo se hace cada trabajo importante, y no depende de una sola persona.","Cuando algo sale mal, buscamos arreglar la causa y no solo apagar el incendio del momento."],
-  K:["Cada mes sé cuánto vendo, cuánto gasto y cuánto gano.","Tengo claras 2 o 3 cifras que reviso seguido para saber si el negocio va bien."],
-  G:["Los pedidos o trabajos tienen responsable y fecha de entrega, y los anotamos en algún lugar (no solo de memoria).","Entregamos a tiempo y como prometimos a nuestros clientes."],
-  L:["Mi equipo sabe qué se espera de cada persona y converso con ellos con regularidad.","Cuando alguien se equivoca, le explico cómo hacerlo mejor y le doy seguimiento."],
-  C:["Mis colaboradores me comparten ideas para mejorar y las tomo en cuenta.","Cada cierto tiempo revisamos qué podemos hacer mejor y lo ponemos en práctica."]
- },
- 2:{
-  P:["Los trabajos principales de la empresa están explicados paso a paso (en un documento, video o lista de pasos) y están al día.","Cada trabajo importante tiene una persona responsable de que salga bien.","Un trabajo se hace igual sin importar quién lo haga.","Detectamos y evitamos el trabajo repetido, las esperas y los pasos que no sirven.","Antes de cambiar la forma de hacer un trabajo, lo probamos y avisamos a todos los involucrados."],
-  K:["Tenemos metas claras y números para medirlas, en la empresa y en cada área (por ejemplo ventas, entregas a tiempo, quejas).","Los números que usamos son confiables y los obtenemos sin pasar horas armando reportes a mano.","Revisamos esos números en fechas fijas (cada semana o cada mes).","Las decisiones importantes se toman mirando los números, no solo la experiencia o la intuición.","Cuando un número sale mal, buscamos la causa y acordamos qué hacer, quién lo hace y para cuándo."],
-  G:["Decidimos qué proyectos o trabajos nuevos hacer con criterios claros (cuánto cuestan, qué ganamos, qué riesgo tienen).","Cada proyecto tiene claro qué se va a hacer, quién responde, las fechas y el presupuesto.","Revisamos con regularidad cómo van los proyectos, sus riesgos y sus problemas.","Los proyectos terminan en la fecha y con el presupuesto previstos.","Al terminar un proyecto revisamos qué resultados dio y qué aprendimos."],
-  L:["Los jefes se reúnen con sus equipos con regularidad (reuniones cortas o conversaciones uno a uno).","Los jefes orientan y dan retroalimentación a sus colaboradores de forma regular.","Cada persona sabe qué se espera de ella y cómo aporta a los objetivos de la empresa.","Se capacita a los jefes y supervisores para dirigir mejor.","A los jefes también se les evalúa por cómo desarrollan a su gente, no solo por sus resultados."],
-  C:["Los colaboradores proponen mejoras y saben cómo hacerlo.","Las ideas de mejora se revisan y se le responde a quien las propuso.","Cuando hay un error, se busca aprender y arreglarlo, no buscar culpables.","Cuando hay un problema, seguimos una forma ordenada de resolverlo (por ejemplo, preguntar “por qué” varias veces hasta llegar a la causa).","Las mejoras logradas se reconocen y se comparten con otras áreas."]
- }
-};
-const DIM_META = [
- {id:"P",name:"Procesos",svc:"Mejora continua",reco:["Escriba, paso a paso, cómo se hacen los 3 a 5 trabajos más importantes de su negocio y nombre a un responsable de cada uno. Sin una forma clara de hacerlo, es difícil mejorar.","Logre que lo escrito se cumpla: revise cada semana si se sigue, simplifique lo que nadie usa y anote cuántas veces hay que repetir trabajo.","Busque dónde se pierde tiempo o dinero (esperas, repeticiones, pasos de más) en los trabajos de mayor volumen y mida cuánto ahorra cada mejora."]},
- {id:"K",name:"Resultados y datos",svc:"Medición y gestión de KPIs",reco:["Elija de 3 a 5 cifras clave ligadas a sus objetivos (por ejemplo ventas, entregas a tiempo, quejas), defina cómo se calculan y quién las anota, y empiece a registrarlas.","Fije un día para revisar sus cifras, cada semana o cada mes, y reduzca el trabajo manual para obtenerlas.","Pase de mirar cifras a actuar: cuando una sale mal, busque la causa y acuerde qué hacer, quién y para cuándo."]},
- {id:"G",name:"Proyectos",svc:"Gestión de programas y proyectos",reco:["Anote todos los proyectos y pedidos en un solo lugar, con responsable y fecha de entrega, y decida con un criterio simple cuáles se hacen primero.","Revise el avance y los problemas cada 15 días y use la misma plantilla para arrancar cada proyecto.","Al cerrar cada proyecto, mida qué resultados dio y use ese dato para decidir los siguientes."]},
- {id:"L",name:"Liderazgo",svc:"Coaching y desarrollo de liderazgo",reco:["Defina rutinas básicas para cada jefe: una reunión corta con su equipo cada semana y una conversación individual al mes con cada colaborador.","Capacite a jefes y supervisores en dar retroalimentación y orientar a su gente, y conecte las metas de cada persona con las de su área.","Incluya el desarrollo del equipo en la evaluación de los jefes y prepare líderes internos que acompañen a otros."]},
- {id:"C",name:"Cultura de mejora",svc:"Mejora continua",reco:["Abra una forma sencilla para que su gente proponga mejoras (un buzón, un grupo de WhatsApp o una reunión mensual) y responda cada propuesta.","Enseñe a sus equipos una forma ordenada de resolver problemas, por ejemplo preguntar “por qué” hasta llegar a la causa, y úsela en problemas reales.","Reconozca y comparta las mejoras entre áreas, y mida cuántas se aplican y qué resultado dan."]}
-];
-const buildDims = t => DIM_META.map(m => ({...m, q:QS[t][m.id]}));
-const LEVELS = [{n:1,name:"Inicial",min:1.0,text:"Las prácticas no existen o dependen de personas específicas."},{n:2,name:"En desarrollo",min:1.8,text:"Hay esfuerzos aislados, sin estándar ni seguimiento."},{n:3,name:"Definido",min:2.6,text:"Las prácticas están definidas, pero no se cumplen de forma consistente."},{n:4,name:"Gestionado",min:3.4,text:"Las prácticas se cumplen, se miden y se les da seguimiento."},{n:5,name:"Optimizado",min:4.2,text:"La mejora es parte de la forma de trabajar y se sostiene sola."}];
+
+// Cinco áreas
+const AREAS = [
+ {k:"P", name:"Procesos y capacidad"},
+ {k:"K", name:"Resultados y datos"},
+ {k:"G", name:"Cumplimiento y entregas"},
+ {k:"L", name:"Liderazgo"},
+ {k:"C", name:"Cultura de mejora"}];
 const TIE_ORDER = ["K","P","G","C","L"];
-const answers = {}; let step = 0; let tier = 0; let DIMS = []; let steps = ["intro","profile"]; const startedAt = Date.now();
+// Capa 1: síntomas (frecuencia en los últimos 3 meses)
+const FREQ = ["Nunca","Alguna vez","Seguido","Casi siempre"];
+const SINT = [
+ {id:"S1",a:"P",t:[1,2],q:"Hay trabajos que se rehacen o se corrigen porque salieron mal la primera vez."},
+ {id:"S2",a:"P",t:[2],q:"Hay personas con horas extra mientras otras tienen tiempo libre, o no sé cuánta gente necesita cada área."},
+ {id:"S3",a:"P",t:[2],q:"Si faltan dos o tres personas clave, el trabajo se detiene porque solo ellas saben cómo se hace."},
+ {id:"S4",a:"K",t:[1,2],q:"Para saber cómo va el negocio pido reportes o los armo a mano, y llegan tarde."},
+ {id:"S5",a:"K",t:[2],q:"Me entero de los problemas cuando el cliente se queja o cuando ya se perdió el dinero."},
+ {id:"S6",a:"K",t:[2],q:"En las reuniones se discute con opiniones porque las cifras no coinciden o no existen."},
+ {id:"S7",a:"G",t:[1,2],q:"Entregamos tarde o a medias, o prometemos fechas que no cumplimos."},
+ {id:"S8",a:"G",t:[2],q:"Los trabajos se alargan porque siempre piden una cosita más y no se pone límite."},
+ {id:"S9",a:"G",t:[2],q:"No sé con certeza qué está pendiente, quién responde por cada cosa y para cuándo."},
+ {id:"S10",a:"L",t:[1,2],q:"Yo, o dos personas, resolvemos todo; los demás esperan a que se les diga qué hacer."},
+ {id:"S11",a:"L",t:[2],q:"Quienes promovimos por buen trabajo técnico tienen dificultad para dirigir equipos."},
+ {id:"S12",a:"L",t:[2],q:"Se van personas valiosas o hay conflictos entre áreas que se repiten."},
+ {id:"S13",a:"C",t:[1,2],q:"Los mismos problemas vuelven una y otra vez aunque ya los arreglamos."},
+ {id:"S14",a:"C",t:[2],q:"Cuando algo sale mal, lo primero es buscar a quién culpar."},
+ {id:"S15",a:"C",t:[2],q:"Las ideas del equipo se pierden y las mejoras no se mantienen en el tiempo."}];
+// Capa 2: cómo trabajan hoy (escala de 1 a 5)
+const ESC = ["No es cierto","Poco cierto","A medias","Bastante cierto","Totalmente cierto"];
+const AFIR = {
+ 1:[{id:"P1",a:"P",q:"En mi negocio sabemos cómo se hace cada trabajo importante, y no depende de una sola persona."},
+    {id:"K1",a:"K",q:"Cada mes sé cuánto vendo, cuánto gasto y cuánto gano."},
+    {id:"G2",a:"G",q:"Entregamos a tiempo y como prometimos a nuestros clientes."},
+    {id:"L1",a:"L",q:"Mi equipo sabe qué se espera de cada persona y converso con ellos con regularidad."},
+    {id:"C2",a:"C",q:"Cada cierto tiempo revisamos qué podemos hacer mejor y lo ponemos en práctica."}],
+ 2:[{id:"P1",a:"P",q:"Los trabajos principales de la empresa están explicados paso a paso (en un documento, video o lista de pasos) y están al día."},
+    {id:"P4",a:"P",q:"Detectamos y evitamos el trabajo repetido, las esperas y los pasos que no sirven."},
+    {id:"K1",a:"K",q:"Tenemos metas claras y números para medirlas, en la empresa y en cada área (por ejemplo ventas, entregas a tiempo, quejas)."},
+    {id:"K3",a:"K",q:"Revisamos esos números en fechas fijas (cada semana o cada mes)."},
+    {id:"G2",a:"G",q:"Cada proyecto o pedido importante tiene claro qué se va a hacer, quién responde, las fechas y el presupuesto."},
+    {id:"G3",a:"G",q:"Revisamos con regularidad cómo van los proyectos y pedidos, sus riesgos y sus problemas."},
+    {id:"L2",a:"L",q:"Los jefes orientan y dan retroalimentación a sus colaboradores de forma regular."},
+    {id:"L4",a:"L",q:"Se capacita a los jefes y supervisores para dirigir mejor."},
+    {id:"C3",a:"C",q:"Cuando hay un error, se busca aprender y arreglarlo, no buscar culpables."},
+    {id:"C4",a:"C",q:"Cuando hay un problema, seguimos una forma ordenada de resolverlo (por ejemplo, preguntar “por qué” varias veces hasta llegar a la causa)."}]};
+// Capa 3: impacto
+const I1 = {id:"I1",col:1,q:"¿Qué es lo que más le preocupa hoy?",o:["Entregas tarde o errores","Costos que suben o desperdicio","No tengo cifras claras para decidir","El equipo depende de mí o de pocas personas","Rotación o falta de desarrollo del personal","Los mismos problemas se repiten","Otro"]};
+const I2 = {id:"I2",q:"Sumando a todas las personas del equipo, ¿cuántas horas a la semana cree que se pierden en esperas, trabajo repetido, buscar información o apagar incendios?",o:["Menos de 5","De 5 a 15","De 16 a 40","Más de 40","No lo sé"]};
+const I3 = {id:"I3",col:1,q:"¿Qué han hecho hasta ahora para resolverlo?",o:["Nada todavía","Lo hemos hablado pero no hemos actuado","Lo intentamos solos sin resultado sostenido","Contratamos apoyo o capacitación"]};
+const I4 = {id:"I4",c3:1,q:"¿Quién decide si se contrata apoyo externo?",o:["Yo","Yo con socios o junta","Otra persona"]};
+const HORAS = ["Hasta 250 horas al año","Entre 250 y 750 horas al año","Entre 800 y 2,000 horas al año","Más de 2,000 horas al año",null];
+const MSG = {
+ P:{v:"Se pierde tiempo rehaciendo y esperando, y puede haber gente mal aprovechada.",d:"Pasos sin definir, trabajo repetido y carga mal repartida.",n:"Diagnóstico exprés para medir horas y desperdicio; después, Proyecto de mejora."},
+ K:{v:"Decide con poca información o la recibe tarde.",d:"Sin metas medibles ni rutina de revisión.",n:"Tablero y rutina mensual, empezando con 3 a 5 indicadores."},
+ G:{v:"Promete más de lo que puede entregar o no sabe qué está pendiente.",d:"Alcance sin límites y responsables poco claros.",n:"Proyecto de mejora (alcance, responsables y fechas) con un tablero de seguimiento."},
+ L:{v:"Los jefes apagan incendios en lugar de dirigir.",d:"Jefes sin formación para dirigir y poca retroalimentación.",n:"Una conversación de 30 minutos para ver cómo apoyar a sus jefes, con un Tablero y rutina mensual que ordene sus prioridades."},
+ C:{v:"Los problemas se arreglan y vuelven.",d:"No se busca la causa y no hay una forma común de resolverlos.",n:"Proyecto de mejora para atacar la causa raíz y dejar una forma común de resolver problemas."}};
+const LEVELS = [{n:1,name:"Inicial",min:1.0,text:"Las prácticas no existen o dependen de personas específicas."},{n:2,name:"En desarrollo",min:1.8,text:"Hay esfuerzos aislados, sin estándar ni seguimiento."},{n:3,name:"Definido",min:2.6,text:"Las prácticas están definidas, pero no se cumplen de forma consistente."},{n:4,name:"Gestionado",min:3.4,text:"Las prácticas se cumplen, se miden y se les da seguimiento."},{n:5,name:"Optimizado",min:4.2,text:"La mejora es parte de la forma de trabajar y se sostiene sola."}];
+const PARTS = {
+ sint:{t:"Señales",l:"En los últimos 3 meses, ¿cuánto le ha pasado esto en su empresa?"},
+ afir:{t:"Cómo trabajan hoy",l:"¿Qué tan cierta es cada afirmación en su empresa hoy?"},
+ imp:{t:"Impacto",l:"Pocas preguntas más para entender cuánto le afecta."}};
+
+const answers = {}; let step = 0; let tier = 0; let steps = ["intro","profile"]; let mode = "mad"; let lastRes = null; const startedAt = Date.now();
 const $ = id => document.getElementById(id);
 const r1 = v => Math.round(v * 10) / 10;
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const levelOf = v => LEVELS.filter(l => r1(v) >= l.min).at(-1);
 const mins = () => Math.max(1, Math.round((Date.now() - startedAt) / 60000));
-function setTier(t){
-  tier = t; DIMS = t === 3 ? [] : buildDims(t);
-  steps = t === 3 ? ["intro","profile","explore","done"] : ["intro","profile", ...DIMS.map((_, i) => "dim" + i), "result"];
+const sintOf = () => SINT.filter(s => s.t.includes(tier));
+function partQs(p){
+  if (p === "sint") return sintOf().map(s => ({id:s.id, kind:"freq", q:s.q}));
+  if (p === "afir") return AFIR[tier].map(s => ({id:s.id, kind:"scale", q:s.q}));
+  return (tier === 1 ? [I1,I2,I3] : [I1,I2,I3,I4]).map(x => ({...x, kind:"opt"}));
 }
+function setTier(t){ tier = t; steps = t === 3 ? ["intro","profile","explore","done"] : ["intro","profile","sint","afir","imp","result"]; }
 
-$("scaleLegend").append(...SCALE.map(([v,l,d]) => { const el = document.createElement("div"); el.innerHTML = `<b>${v}</b><span><strong>${l}:</strong> ${d}</span>`; return el; }));
+const fillSel = (id, arr) => arr.forEach(t => { const o = document.createElement("option"); o.textContent = t; $(id).append(o); });
+fillSel("x-pre", I1.o); fillSel("x-horas", I2.o); fillSel("x-exp", I3.o);
 const tomorrow = new Date(Date.now() + 864e5).toLocaleDateString("en-CA"); $("c-fecha").min = tomorrow;
 
 function show(){
@@ -236,28 +291,29 @@ function show(){
   else if (s === "explore") $("s-explore").hidden = false;
   else if (s === "done") { $("s-done").hidden = false; $("s-send").hidden = false; renderDone(); }
   else if (s === "result") { $("s-result").hidden = false; $("s-send").hidden = false; renderResult(); }
-  else renderDim(Number(s.slice(3)));
-  const total = tier ? steps.length - 1 : 7;
+  else renderPart(s);
+  const total = tier ? steps.length - 1 : 5;
   $("bar").style.width = `${Math.round(step / total * 100)}%`;
-  const n = tier === 3 ? 2 : DIMS.length + 1;
-  $("steplabel").textContent = s === "intro" ? "Inicio" : s === "profile" ? (tier ? `Paso 1 de ${n} · Sus datos` : "Paso 1 · Sus datos") : s === "explore" ? "Paso 2 de 2 · Su empresa" : s === "done" ? "Solicitud enviada" : s === "result" ? "Resultado" : `Paso ${Number(s.slice(3)) + 2} de ${n} · ${DIMS[Number(s.slice(3))].name}`;
+  const n = tier === 3 ? 2 : 4;
+  $("steplabel").textContent = s === "intro" ? "Inicio" : s === "profile" ? (tier ? `Paso 1 de ${n} · Sus datos` : "Paso 1 · Sus datos") : s === "explore" ? "Paso 2 de 2 · Su empresa" : s === "done" ? "Solicitud enviada" : s === "result" ? "Resultado" : `Paso ${step} de ${n} · ${PARTS[s].t}`;
   window.scrollTo({top:0});
 }
 
-function renderDim(i){
-  const d = DIMS[i]; $("s-dim").hidden = false; $("err-dim").textContent = ""; $("feedbackField").hidden = i !== DIMS.length - 1;
-  $("dimNext").textContent = i === DIMS.length - 1 ? "Ver mi resultado" : "Continuar";
-  $("dimCount").textContent = `Área ${i + 1} de ${DIMS.length}`; $("dimTitle").textContent = d.name;
+function renderPart(p){
+  $("s-dim").hidden = false; $("err-dim").textContent = ""; $("feedbackField").hidden = p !== "imp";
+  $("dimNext").textContent = p === "imp" ? "Ver mi resultado" : "Continuar";
+  $("dimTitle").textContent = PARTS[p].t; $("dimLead").textContent = PARTS[p].l;
   const box = $("questions"); box.innerHTML = "";
-  d.q.forEach((text, k) => {
-    const qid = `${d.id}${k + 1}`; const wrap = document.createElement("div"); wrap.className = "q";
-    const fs = document.createElement("fieldset"); const lg = document.createElement("legend"); lg.textContent = `${k + 1}. ${text}`; fs.append(lg);
-    const opts = document.createElement("div"); opts.className = "opts";
-    SCALE.forEach(([v, label]) => {
+  partQs(p).forEach((q, k) => {
+    const wrap = document.createElement("div"); wrap.className = "q";
+    const fs = document.createElement("fieldset"); const lg = document.createElement("legend"); lg.textContent = `${k + 1}. ${q.q}`; fs.append(lg);
+    const opts = document.createElement("div"); opts.className = "opts" + (q.kind === "freq" ? " f4" : q.kind === "opt" ? (q.col ? " col" : q.c3 ? " c3" : "") : "");
+    const list = q.kind === "freq" ? FREQ.map((t, i) => [i, t]) : q.kind === "scale" ? ESC.map((t, i) => [i + 1, `<b>${i + 1}</b>${t}`]) : q.o.map((t, i) => [i, t]);
+    list.forEach(([v, html]) => {
       const lab = document.createElement("label"); lab.className = "opt";
-      const inp = document.createElement("input"); inp.type = "radio"; inp.name = qid; inp.id = `${qid}-${v}`; inp.value = v; if (answers[qid] === v) inp.checked = true;
-      inp.addEventListener("change", () => { answers[qid] = v; });
-      const sp = document.createElement("span"); sp.innerHTML = `<b>${v}</b>${label}`;
+      const inp = document.createElement("input"); inp.type = "radio"; inp.name = q.id; inp.id = `${q.id}-${v}`; inp.value = v; if (answers[q.id] === v) inp.checked = true;
+      inp.addEventListener("change", () => { answers[q.id] = v; });
+      const sp = document.createElement("span"); sp.innerHTML = html;
       lab.append(inp, sp); opts.append(lab);
     });
     fs.append(opts); wrap.append(fs); box.append(wrap);
@@ -269,7 +325,7 @@ document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click"
 $("f-size").addEventListener("change", () => {
   const t = TIER_OF[$("f-size").value] || 0;
   $("sizeNote").hidden = t !== 3; $("field-scope").hidden = t !== 2;
-  $("lbl-phone").textContent = t === 3 ? "Teléfono o WhatsApp" : "Teléfono (opcional)";
+  $("lbl-phone").textContent = t === 3 ? "Teléfono" : "Teléfono (opcional)";
 });
 $("profileNext").addEventListener("click", () => {
   const t = TIER_OF[$("f-size").value];
@@ -278,53 +334,65 @@ $("profileNext").addEventListener("click", () => {
   if (missing.length) { $("err-profile").textContent = "Complete los campos obligatorios para continuar."; $(missing[0]).focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("f-email").value.trim())) { $("err-profile").textContent = "Revise el correo: parece incompleto."; $("f-email").focus(); return; }
   const ph = $("f-phone").value.trim();
-  if ((t === 3 || ph) && ph.replace(/\D/g,"").length < 8) { $("err-profile").textContent = t === 3 ? "Escriba un teléfono o WhatsApp válido (mínimo 8 dígitos) para poder confirmarle la cita." : "Revise el teléfono: debe tener al menos 8 dígitos."; $("f-phone").focus(); return; }
+  if ((t === 3 || ph) && ph.replace(/\D/g,"").length < 8) { $("err-profile").textContent = t === 3 ? "Escriba un teléfono válido (mínimo 8 dígitos) para poder confirmarle la cita." : "Revise el teléfono: debe tener al menos 8 dígitos."; $("f-phone").focus(); return; }
   if (!$("f-consent").checked) { $("err-profile").textContent = "Marque la autorización para continuar."; return; }
   if (t !== tier) { Object.keys(answers).forEach(k => delete answers[k]); setTier(t); }
   $("err-profile").textContent = ""; step = 2; show();
 });
 $("dimNext").addEventListener("click", () => {
-  const d = DIMS[Number(steps[step].slice(3))];
-  const missing = d.q.map((_, k) => `${d.id}${k + 1}`).filter(id => !answers[id]);
-  if (missing.length) { $("err-dim").textContent = `Falta responder ${missing.length === 1 ? "1 afirmación" : missing.length + " afirmaciones"}.`; return; }
+  const missing = partQs(steps[step]).filter(q => answers[q.id] === undefined);
+  if (missing.length) { $("err-dim").textContent = `Falta responder ${missing.length === 1 ? "1 pregunta" : missing.length + " preguntas"}.`; return; }
   step += 1; show();
 });
 $("exploreNext").addEventListener("click", () => {
-  const req = ["x-giro","x-mandos","x-sedes","x-pre","x-exp","c-fecha","c-hora","c-modo"];
+  const req = ["x-giro","x-mandos","x-sedes","x-pre","x-horas","x-exp","c-fecha","c-hora","c-modo"];
   const missing = req.filter(id => !$(id).value.trim());
   if (missing.length) { $("err-explore").textContent = "Complete los campos obligatorios para solicitar la cita."; $(missing[0]).focus(); return; }
   if ($("c-fecha").value < tomorrow) { $("err-explore").textContent = "Elija una fecha a partir de mañana."; $("c-fecha").focus(); return; }
   $("err-explore").textContent = ""; step += 1; show();
 });
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.mode; document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === mode)); if (lastRes) drawRadar(lastRes);
+}));
 
 function compute(){
-  const dims = DIMS.map(d => { const vals = d.q.map((_, k) => answers[`${d.id}${k + 1}`]); const avg = vals.reduce((a, b) => a + b, 0) / vals.length; const minV = Math.min(...vals); const lowK = vals.indexOf(minV); return {...d, avg, minV, lowQ: d.q.at(lowK), level: levelOf(avg)}; });
-  const avg = dims.reduce((s, d) => s + d.avg, 0) / dims.length;
-  const level = levelOf(avg); const index = Math.round((avg - 1) / 4 * 100);
-  const sorted = [...dims].sort((a, b) => r1(a.avg) - r1(b.avg) || a.minV - b.minV || TIE_ORDER.indexOf(a.id) - TIE_ORDER.indexOf(b.id));
-  const allTop = dims.every(d => d.level.n === 5);
-  return {dims, avg, level, index, top3: sorted.slice(0, 3), allTop};
+  const sint = sintOf(), af = AFIR[tier];
+  const dims = AREAS.map(a => {
+    const sig = avg(sint.filter(s => s.a === a.k).map(s => answers[s.id]));
+    const mat = avg(af.filter(s => s.a === a.k).map(s => answers[s.id]));
+    return {...a, sig, mat, level: levelOf(mat), band: sig >= 2 ? "alta" : sig >= 1 ? "media" : "baja"};
+  });
+  const gm = avg(dims.map(d => d.mat)); const level = levelOf(gm); const index = Math.round((gm - 1) / 4 * 100);
+  const prio = dims.filter(d => d.sig >= 1).sort((x, y) => y.sig - x.sig || x.mat - y.mat || TIE_ORDER.indexOf(x.k) - TIE_ORDER.indexOf(y.k)).slice(0, 3);
+  return {dims, gm, level, index, prio};
 }
+const bandTxt = b => b === "alta" ? "Señal alta" : b === "media" ? "Señal media" : "Señal baja";
 
 function renderResult(){
-  const res = compute(); const name = $("f-name").value.trim(), company = $("f-company").value.trim();
+  const res = compute(); lastRes = res; const name = $("f-name").value.trim(), company = $("f-company").value.trim();
   $("resWho").textContent = `${name} · ${company}`;
+  $("resLead").textContent = tier === 1 ? "Resultado orientativo, con pocas preguntas. Una conversación de 30 minutos lo vuelve más preciso." : "Son señales y respuestas suyas. Sirven para decidir por dónde empezar, y se confirman con datos reales de su empresa.";
   $("resIndex").textContent = `${res.index}/100`;
   $("resLevel").textContent = `${res.level.n} · ${res.level.name}`;
+  $("resHours").textContent = HORAS[answers.I2] || "Sin medir";
   $("resLevelText").textContent = `Su empresa está en el nivel ${res.level.n}, ${res.level.name}: ${res.level.text.charAt(0).toLowerCase() + res.level.text.slice(1)}`;
-  $("resHint").textContent = tier === 1 ? "Este resultado es orientativo: se basa en 10 afirmaciones. En una conversación con nuestro equipo podemos afinarlo y priorizar por dónde empezar." : "Este informe se genera con las reglas del modelo de madurez de Andeya. En una conversación con nuestro equipo podemos revisarlo con usted y priorizar por dónde empezar.";
   const tb = $("dimRows"); tb.innerHTML = "";
   res.dims.forEach(d => { const tr = document.createElement("tr"); const critical = d.level.n <= res.level.n - 2;
-    const td1 = document.createElement("td"); td1.textContent = d.name; if (critical) { const p = document.createElement("span"); p.className = "pill"; p.textContent = "Brecha crítica"; td1.append(p); }
-    const td2 = document.createElement("td"); td2.textContent = `${d.level.n} · ${d.level.name}`;
-    const td3 = document.createElement("td"); td3.textContent = r1(d.avg).toFixed(1);
+    const td1 = document.createElement("td"); td1.textContent = d.name;
+    const td2 = document.createElement("td"); const sg = document.createElement("span"); sg.className = `sig ${d.band}`; sg.textContent = bandTxt(d.band); td2.append(sg);
+    const td3 = document.createElement("td"); td3.textContent = `${r1(d.mat).toFixed(1)} · ${d.level.name}`; if (critical) { const p = document.createElement("span"); p.className = "pill"; p.textContent = "Brecha crítica"; td3.append(p); }
     tr.append(td1, td2, td3); tb.append(tr); });
-  drawRadar(res);
+  $("hoursBox").innerHTML = answers.I2 === 4
+    ? "<h3>No saber cuánto se pierde ya es un hallazgo</h3><p>Medirlo es lo que hace el Diagnóstico exprés: horas y quetzales perdidos en un proceso, con sus propios datos.</p>"
+    : `<h3>Horas que se pierden</h3><p>Según lo que declaró, <b>${HORAS[answers.I2].toLowerCase()}</b> (horas por semana por 50 semanas). Es una cifra aproximada; el Diagnóstico exprés la mide con sus datos.</p>`;
+  $("prioTitle").textContent = res.prio.length ? "Por dónde empezar" : "Sin señales frecuentes";
   const ol = $("recos"); ol.innerHTML = "";
-  const items = res.allTop
-    ? [["Sostener el resultado","Programe revisiones internas periódicas para que las buenas prácticas no se pierdan.","Mejora continua"],["Compararse con los mejores","Compare sus cifras con las de otras empresas de su sector para encontrar el siguiente nivel.","Medición y gestión de KPIs"],["Formar facilitadores internos","Prepare personas que acompañen la mejora en cada área sin depender de apoyo externo.","Coaching y desarrollo de liderazgo"]]
-    : res.top3.map(d => { const band = d.level.n <= 2 ? 0 : d.level.n === 3 ? 1 : 2; return [`${d.name} (nivel ${d.level.n})`, `${d.reco.at(band)} Su respuesta más baja en esta área fue: «${d.lowQ}»`, d.svc]; });
-  items.forEach(([t, body, svc]) => { const li = document.createElement("li"); const h = document.createElement("h3"); h.textContent = t; const p = document.createElement("p"); p.textContent = body; const s = document.createElement("p"); s.className = "svc"; s.textContent = `Servicio relacionado: ${svc}`; li.append(h, p, s); ol.append(li); });
+  if (!res.prio.length) { const li = document.createElement("li"); li.innerHTML = "<p>No marcó señales frecuentes en ninguna área. Si aun así algo le preocupa, conversemos para entenderlo.</p>"; ol.append(li); }
+  res.prio.forEach((d, i) => { const m = MSG[d.k]; const li = document.createElement("li");
+    li.innerHTML = `<h3>${i + 1}. ${d.name} <span class="sig ${d.band}">${bandTxt(d.band)}</span></h3><dl><dt>Lo que vemos</dt><dd>${m.v}</dd><dt>Suele haber detrás</dt><dd>${m.d}</dd><dt>Siguiente paso</dt><dd>${m.n}</dd></dl>`; ol.append(li); });
+  $("ctaMail").href = `mailto:${RESULTS_EMAIL}?subject=${encodeURIComponent("Autoevaluación - " + company)}`;
+  $("resHint").textContent = "Las señales no son un diagnóstico: suelen estar asociadas a las causas descritas y orientan la conversación. El Diagnóstico exprés las confirma con datos.";
+  drawRadar(res);
   refreshSummary(res);
   sendResult(res);
 }
@@ -345,32 +413,32 @@ function drawRadar(res){
   const pt = (i, v) => [cx + v / 5 * R * Math.cos(ang(i)), cy + v / 5 * R * Math.sin(ang(i))];
   const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (text !== undefined) e.textContent = text; svg.append(e); return e; };
   const style = getComputedStyle(document.documentElement); const c = n => style.getPropertyValue(n).trim();
+  const val = d => mode === "mad" ? d.mat : d.sig / 3 * 5;
   [1,2,3,4,5].forEach(v => el("polygon", {points: res.dims.map((_, i) => pt(i, v).join(",")).join(" "), fill:"none", stroke:c("--line")}));
   res.dims.forEach((_, i) => { const [x, y] = pt(i, 5); el("line", {x1:cx, y1:cy, x2:x, y2:y, stroke:c("--line")}); });
-  [1,2,3,4,5].forEach(v => el("text", {x:cx - 6, y:pt(0, v)[1] + 4, "text-anchor":"end", "font-size":11, fill:c("--muted")}, v));
-  el("polygon", {points: res.dims.map((_, i) => pt(i, res.avg).join(",")).join(" "), fill:"none", stroke:c("--muted"), "stroke-dasharray":"4 4"});
-  el("polygon", {points: res.dims.map((d, i) => pt(i, d.avg).join(",")).join(" "), fill:c("--wine"), "fill-opacity":0.15, stroke:c("--wine"), "stroke-width":2});
-  res.dims.forEach((d, i) => { const [x, y] = pt(i, d.avg); el("circle", {cx:x, cy:y, r:4.5, fill:c("--wine")});
+  el("polygon", {points: res.dims.map((d, i) => pt(i, val(d)).join(",")).join(" "), fill:c("--wine"), "fill-opacity":0.15, stroke:c("--wine"), "stroke-width":2});
+  res.dims.forEach((d, i) => { const [x, y] = pt(i, val(d)); el("circle", {cx:x, cy:y, r:4.5, fill:c("--wine")});
     const lx = cx + (R + 22) * Math.cos(ang(i)), ly = cy + (R + 22) * Math.sin(ang(i)); const cos = Math.cos(ang(i)); const anchor = cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle";
     el("text", {x:lx, y:ly - 5, "text-anchor":anchor, "font-size":14, "font-weight":600, fill:c("--ink")}, d.name);
-    el("text", {x:lx, y:ly + 12, "text-anchor":anchor, "font-size":12.5, fill:c("--muted")}, `${r1(d.avg).toFixed(1)} · Nivel ${d.level.n}`); });
-  el("line", {x1:20, x2:44, y1:404, y2:404, stroke:c("--muted"), "stroke-dasharray":"4 4"});
-  el("text", {x:52, y:408, "font-size":12, fill:c("--muted")}, `Promedio global (${r1(res.avg).toFixed(1)})`);
+    el("text", {x:lx, y:ly + 12, "text-anchor":anchor, "font-size":12.5, fill:c("--muted")}, mode === "mad" ? `${r1(d.mat).toFixed(1)} · ${d.level.name}` : bandTxt(d.band)); });
+  $("rnote").textContent = mode === "mad" ? "Más afuera es mejor: promedio de las afirmaciones de cómo trabajan hoy, de 1 a 5." : "Más afuera es más dolor: frecuencia de las señales que marcó.";
 }
 
-
 function profileLines(){ return [`Nombre: ${$("f-name").value.trim()}`, `Correo: ${$("f-email").value.trim()}`, `Teléfono: ${$("f-phone").value.trim() || "-"}`, `Empresa: ${$("f-company").value.trim()}`, `Cargo: ${$("f-role").value}`, `Sector: ${$("f-sector").value}`, `Colaboradores: ${$("f-size").value}`]; }
+const optTxt = (q, v) => v === undefined ? "-" : q.o[v];
 function refreshSummary(res){
   const head = ["AUTOEVALUACIÓN ANDEYA CONSULTING", `Ruta: ${TABS[tier]}`, `Fecha: ${new Date().toLocaleDateString("es-GT")}`, `Duración aproximada: ${mins()} min`, ""];
   let lines;
   if (tier === 3) {
-    lines = [...head, ...profileLines(), "", "SOBRE LA EMPRESA", `A qué se dedica: ${$("x-giro").value.trim()}`, `Gerentes o supervisores: ${$("x-mandos").value}`, `Lugares donde opera: ${$("x-sedes").value}`, `Lo que más le preocupa: ${$("x-pre").value}`, `Proyectos de mejora previos: ${$("x-exp").value}`, `Detalle: ${$("x-detalle").value.trim() || "-"}`, "", "CITA SOLICITADA", `Fecha: ${$("c-fecha").value}`, `Horario: ${$("c-hora").value}`, `Modalidad: ${$("c-modo").value}`];
+    lines = [...head, ...profileLines(), "", "SOBRE LA EMPRESA", `A qué se dedica: ${$("x-giro").value.trim()}`, `Gerentes o supervisores: ${$("x-mandos").value}`, `Lugares donde opera: ${$("x-sedes").value}`, `Lo que más le preocupa: ${$("x-pre").value}`, `Horas perdidas por semana: ${$("x-horas").value}`, `Qué han hecho: ${$("x-exp").value}`, `Detalle: ${$("x-detalle").value.trim() || "-"}`, "", "CITA SOLICITADA", `Fecha: ${$("c-fecha").value}`, `Horario: ${$("c-hora").value}`, `Modalidad: ${$("c-modo").value}`];
   } else {
     res = res || compute();
-    lines = [...head, ...profileLines(), `Evalúa: ${tier === 2 ? $("f-scope").value : "-"}`, `Reto: ${$("f-challenge").value.trim() || "-"}`, "",
-      "RESPUESTAS", ...DIMS.map(d => `${d.name}: ${d.q.map((_, k) => `${d.id}${k + 1}=${answers[`${d.id}${k + 1}`]}`).join(" ")}`), "",
-      "RESULTADO", `Índice global: ${res.index}/100 · Nivel ${res.level.n} ${res.level.name}`, ...res.dims.map(d => `${d.name}: ${r1(d.avg).toFixed(1)} (nivel ${d.level.n})`),
-      `Prioridades: ${res.allTop ? "todas en nivel 5" : res.top3.map(d => d.name).join(", ")}`, "", `Comentarios: ${$("f-feedback").value.trim() || "-"}`];
+    lines = [...head, ...profileLines(), `Evalúa: ${tier === 2 ? $("f-scope").value : "-"}`, "",
+      "SEÑALES (0 nunca a 3 casi siempre)", sintOf().map(s => `${s.id}=${answers[s.id]}`).join(" "),
+      "CÓMO TRABAJAN HOY (1 a 5)", AFIR[tier].map(s => `${s.id}=${answers[s.id]}`).join(" "), "",
+      "IMPACTO", `Preocupación: ${optTxt(I1, answers.I1)}`, `Horas perdidas por semana: ${optTxt(I2, answers.I2)}`, `Qué han hecho: ${optTxt(I3, answers.I3)}`, `Quién decide: ${tier === 2 ? optTxt(I4, answers.I4) : "-"}`, "",
+      "RESULTADO", `Índice: ${res.index}/100 · Nivel ${res.level.n} ${res.level.name}`, ...res.dims.map(d => `${d.name}: madurez ${r1(d.mat).toFixed(1)} · ${bandTxt(d.band).toLowerCase()}`),
+      `Prioridades: ${res.prio.length ? res.prio.map(d => d.name).join(", ") : "sin señales frecuentes"}`, "", `Comentarios: ${$("f-feedback").value.trim() || "-"}`];
   }
   $("summary").value = lines.join("\n");
 }
@@ -390,25 +458,28 @@ async function send(payload, okMsg){
     await fetch(SHEETS_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
     sent = true; $("sendMsg").textContent = okMsg;
   } catch (e) {
-    showCopy("No pudimos enviar la información automáticamente. Cópiela y envíela por correo o WhatsApp a Andeya Consulting.");
+    showCopy("No pudimos enviar la información automáticamente. Cópiela y envíela por correo a Andeya Consulting.");
   }
 }
 function sendResult(res){
-  const payload = {...basePayload(), Evalua:tier === 2 ? $("f-scope").value : "", Reto:$("f-challenge").value.trim(),
-    Indice:res.index, Nivel:`${res.level.n} ${res.level.name}`, Prioridades:res.allTop ? "Todas en nivel 5" : res.top3.map(d => d.name).join(", "), Comentarios:$("f-feedback").value.trim()};
-  Object.assign(payload, answers);
-  const keys = {P:"Procesos",K:"KPIs",G:"Proyectos",L:"Liderazgo",C:"Cultura"};
-  res.dims.forEach(d => { payload[keys[d.id]] = r1(d.avg); });
+  const payload = {...basePayload(), Evalua:tier === 2 ? $("f-scope").value : "",
+    Indice:res.index, Nivel:`${res.level.n} ${res.level.name}`, Prioridades:res.prio.length ? res.prio.map(d => d.name).join(", ") : "Sin señales frecuentes",
+    Preocupacion:optTxt(I1, answers.I1), Horas_semana:optTxt(I2, answers.I2), Intentos:optTxt(I3, answers.I3), Decide:tier === 2 ? optTxt(I4, answers.I4) : "",
+    Comentarios:$("f-feedback").value.trim()};
+  sintOf().forEach(s => { payload[s.id] = answers[s.id]; });
+  AFIR[tier].forEach(s => { payload[s.id] = answers[s.id]; });
+  const keys = {P:"Procesos",K:"KPIs",G:"Cumplimiento",L:"Liderazgo",C:"Cultura"};
+  res.dims.forEach(d => { payload[keys[d.k]] = r1(d.mat); payload["Senal_" + keys[d.k]] = r1(d.sig); });
   return send(payload, "Listo: sus respuestas llegaron a Andeya Consulting. Gracias por participar.");
 }
 function sendAppointment(){
-  const payload = {...basePayload(), Giro:$("x-giro").value.trim(), Mandos:$("x-mandos").value, Sedes:$("x-sedes").value, Preocupacion:$("x-pre").value, Experiencia:$("x-exp").value, Detalle:$("x-detalle").value.trim(),
+  const payload = {...basePayload(), Giro:$("x-giro").value.trim(), Mandos:$("x-mandos").value, Sedes:$("x-sedes").value, Preocupacion:$("x-pre").value, Horas_semana:$("x-horas").value, Intentos:$("x-exp").value, Experiencia:$("x-exp").value, Detalle:$("x-detalle").value.trim(),
     Cita_fecha:$("c-fecha").value, Cita_horario:$("c-hora").value, Cita_modalidad:$("c-modo").value};
   return send(payload, "Listo: recibimos su solicitud de cita.");
 }
 $("copy").addEventListener("click", async () => {
   refreshSummary();
-  try { await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent = "Copiado. Péguelo en un correo o mensaje."; }
+  try { await navigator.clipboard.writeText($("summary").value); $("copyMsg").textContent = "Copiado. Péguelo en un correo."; }
   catch (e) { $("summary").focus(); $("summary").select(); $("copyMsg").textContent = "No se pudo copiar automáticamente: el texto quedó seleccionado, cópielo manualmente."; }
 });
 if (RESULTS_EMAIL) { const ml = $("mailLine"); ml.hidden = false; ml.textContent = `También puede enviarlo a ${RESULTS_EMAIL}`; }
