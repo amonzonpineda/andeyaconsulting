@@ -201,6 +201,13 @@ footer .brand img{width:44px}
 .contact-actions a:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
 .contact-actions small{display:block;font-size:.8rem;color:rgba(255,255,255,.65);font-weight:400}
 
+/* Agenda en línea */
+.booking{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:48px 44px 36px}
+.booking h3{font-size:1.6rem;margin-top:6px}
+.booking p{color:var(--muted);margin-top:8px}
+.booking iframe{display:block;width:100%;min-height:720px;border:0;margin-top:24px;overflow:hidden}
+@media (max-width:640px){.booking{padding:28px 16px 20px;border-radius:20px}}
+
 /* Pie */
 footer{padding:48px 0 56px;border-top:1px solid var(--line);margin-top:104px}
 .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:.88rem;color:var(--muted)}
@@ -286,7 +293,7 @@ body.single #contacto{padding-bottom:40px!important}
       <h1>Operaciones que se planifican, se miden y <em>se sostienen.</em></h1>
       <p class="lead">Ayudamos a organizaciones que atienden a muchas personas a planificar mejor, operar con calidad constante y demostrar sus resultados con indicadores.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contacto">Agende un diagnóstico</a>
+        <a class="btn btn-primary" href="#contacto">Agende una conversación</a>
         <a class="btn btn-ghost" href="autoevaluacion.html">Autoevaluación gratuita</a>
       </div>
     </div>
@@ -583,6 +590,8 @@ body.single #contacto{padding-bottom:40px!important}
         <p>En una primera conversación de 30 minutos entendemos su situación y le decimos con honestidad si un diagnóstico tiene sentido.</p>
       </div>
       <div class="contact-actions">
+        <a href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener">
+          <span>Agendar una conversación<small>30 minutos por Google Meet, sin costo</small></span><span>→</span></a>
         <a href="autoevaluacion.html">
           <span>Autoevaluación gratuita<small>Conozca el nivel de madurez de su operación</small></span><span>→</span></a>
         <a href="mailto:contacto@andeyaconsulting.com?subject=Consulta%20-%20Andeya%20Consulting">
@@ -591,8 +600,15 @@ body.single #contacto{padding-bottom:40px!important}
           <span>LinkedIn<small>Escríbanos por mensaje directo</small></span><span>→</span></a>
       </div>
     </div>
+    <div class="booking reveal" id="agenda">
+      <span class="eyebrow">Agenda en línea</span>
+      <h3>Elija el día y la hora de su conversación</h3>
+      <p>30 minutos por Google Meet. Le llegará la invitación con el enlace a su correo.</p>
+      <iframe src="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" title="Calendario para agendar una conversación con Andeya Consulting" scrolling="no" id="sLvfYkxR4xKXafVIT3xk_booking"></iframe>
+    </div>
   </div>
 </section>
+<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 
 </main>
 

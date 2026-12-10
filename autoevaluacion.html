@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 .scale{display:grid;gap:6px;margin-top:16px;font-size:14px}.scale div{display:grid;grid-template-columns:28px 1fr;gap:8px}.scale b{color:var(--wine);font-variant-numeric:tabular-nums}
 .actions{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:20px}
 .btn{border:1px solid var(--wine);background:var(--wine);color:#fff;border-radius:8px;padding:10px 20px;font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--wine)}.btn:disabled{opacity:.45;cursor:not-allowed}
+a.btn{text-decoration:none;display:inline-block}.btn.ghost{background:transparent;color:var(--wine)}.btn:disabled{opacity:.45;cursor:not-allowed}
 .note{margin:18px 0 0;padding:10px 14px;border-left:3px solid var(--gold);background:var(--wine-soft);border-radius:0 8px 8px 0;font-size:14px}
 .err{color:#b3261e;font-size:14px;margin:12px 0 0;min-height:1em}
 </style>
@@ -178,7 +178,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
   <table class="dims"><thead><tr><th>Área</th><th>Señales</th><th>Madurez (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
   <div class="box" id="hoursBox"></div>
   <div><h2 id="prioTitle">Por dónde empezar</h2><ol class="recos" id="recos" style="margin-top:12px"></ol></div>
-  <div class="box cta"><h3>Conversemos 30 minutos</h3><p>Revisamos sus respuestas y le mostramos cómo medir lo que más le preocupa con sus propios datos.</p><div class="actions" style="margin-top:12px"><a class="btn" id="ctaMail" href="mailto:contacto@andeyaconsulting.com">Escribirnos</a><span></span></div></div>
+  <div class="box cta"><h3>Conversemos 30 minutos</h3><p>Revisamos sus respuestas y le mostramos cómo medir lo que más le preocupa con sus propios datos. Elija el día y la hora que le convengan.</p><div class="actions" style="margin-top:12px;justify-content:flex-start"><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener">Agendar conversación</a><a class="btn ghost" id="ctaMail" href="mailto:contacto@andeyaconsulting.com">Escribirnos</a></div></div>
   <p class="hint" id="resHint"></p>
 </section>
 
@@ -198,7 +198,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 <script>
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbzm61BExlhCfD-uzHaS7O328XlwIMZV5wfAJfRwSR-pD-rJPtPuDaJcCMsqnnG_9M1L/exec"; // URL de la aplicación web de Apps Script (termina en /exec)
 const RESULTS_EMAIL = "contacto@andeyaconsulting.com"; // Correo que se muestra si el envío automático falla
-const BOOKING_URL = ""; // Opcional: enlace a su calendario de citas (Google Calendar, GoHighLevel, etc.)
+const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk"; // Opcional: enlace a su calendario de citas (Google Calendar, GoHighLevel, etc.)
 const WHATSAPP = ""; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
 const TABS = {1:"T1 Micro 1-10", 2:"T2 Pequena 11-80", 3:"T3 Mas de 80"};
 const TIER_OF = {"1 a 10":1, "11 a 80":2, "Más de 80":3};
