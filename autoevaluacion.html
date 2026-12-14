@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Plan: formulario por pasos sobre gris claro; vino solo para acento y selección; informe con radar al final */
-:root{--bg:#F6F5F3;--surface:#ffffff;--ink:#1E1A1B;--muted:#6b6264;--line:#e3dedb;--wine:#5A1E2D;--wine-soft:#f3e8e9;--gold:#9A7224;--gold-light:#D9B25F;--band:#5A1E2D;--good:#5F7F5E;--display:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--body:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--label:"Instrument Sans",system-ui,sans-serif;color-scheme:light}
+:root{--bg:#F6F5F3;--surface:#ffffff;--ink:#1E1A1B;--muted:#6b6264;--line:#e3dedb;--wine:#5A1E2D;--wine-soft:#f3e8e9;--gold:#8A6620;--gold-light:#D9B25F;--band:#5A1E2D;--good:#5F7F5E;--display:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--body:"Source Sans 3","Source Sans Pro",system-ui,sans-serif;--label:"Instrument Sans",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#D9B25F;--band:#5A1E2D;--good:#7cc3a0;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#1c1215;--surface:#271a1e;--ink:#f1ebe3;--muted:#b3a6a2;--line:#3d2a2f;--wine:#e0a3b0;--wine-soft:#3a2229;--gold:#D9B25F;--band:#5A1E2D;--good:#7cc3a0;color-scheme:dark}
 [hidden]{display:none!important}*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:2
 .mark svg{width:48px;height:41px;flex:none}
 .word{display:grid;line-height:1}.word b{font-family:var(--label);font-size:28px;font-weight:600;letter-spacing:-.01em}
 .word small{font-family:var(--label);font-size:10px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;opacity:.85;margin-top:6px}
-.brand .tag{background:rgba(217,178,95,.18);color:#D9B25F;font-family:var(--label)}
+.brand .tag{background:rgba(217,178,95,.18);color:#E6C580;font-family:var(--label)}
 .tag{font-family:var(--label);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wine);background:var(--wine-soft);padding:4px 10px;border-radius:99px}
 .progress{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine),var(--gold-light));transition:width .3s}
 .steplabel{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
