@@ -137,7 +137,7 @@ a.btn{text-decoration:none;display:inline-block}.btn.ghost{background:transparen
 <section class="card" id="s-dim" hidden>
   <div class="dimhead"><p class="hint" id="dimCount"></p><h2 id="dimTitle"></h2><p class="lead" id="dimLead"></p></div>
   <div id="questions"></div>
-  <div class="field" id="feedbackField" hidden style="margin-top:16px"><label for="f-feedback">Comentarios (opcional): ¿alguna pregunta fue confusa o difícil de responder?</label><textarea id="f-feedback" rows="3"></textarea></div>
+  <div class="field" id="feedbackField" hidden style="margin-top:16px"><label for="f-feedback">Comentarios (opcional): ¿alguna pregunta fue confusa o difícil de responder? Si arriba eligió «Otro», cuéntenos aquí qué es.</label><textarea id="f-feedback" rows="3"></textarea></div>
   <p class="err" id="err-dim" role="alert"></p>
   <div class="actions"><button class="btn ghost" type="button" data-back>Atrás</button><button class="btn" type="button" id="dimNext">Continuar</button></div>
 </section>
@@ -262,7 +262,7 @@ const LEVELS = [{n:1,name:"Inicial",min:1.0,text:"Las prácticas no existen o de
 const PARTS = {
  sint:{t:"Señales",l:"En los últimos 3 meses, ¿cuánto le ha pasado esto en su empresa?"},
  afir:{t:"Cómo trabajan hoy",l:"¿Qué tan cierta es cada afirmación en su empresa hoy?"},
- imp:{t:"Impacto",l:"Pocas preguntas más para entender cuánto le afecta."}};
+ imp:{t:"Impacto",l:"Unas últimas preguntas más para estimar el impacto en su empresa.."}};
 
 const answers = {}; let step = 0; let tier = 0; let steps = ["intro","profile"]; let mode = "mad"; let lastRes = null; const startedAt = Date.now();
 const $ = id => document.getElementById(id);
