@@ -182,7 +182,7 @@ a.btn{text-decoration:none;display:inline-block}.btn.ghost{background:transparen
   <table class="dims"><thead><tr><th>Área</th><th>Señales</th><th>Madurez (1 a 5)</th></tr></thead><tbody id="dimRows"></tbody></table>
   <div class="box" id="hoursBox"></div>
   <div><h2 id="prioTitle">Por dónde empezar</h2><ol class="recos" id="recos" style="margin-top:12px"></ol></div>
-  <div class="box cta"><h3>Conversemos 30 minutos, sin costo</h3><p>Es una primera conversación por videollamada, sin costo ni compromiso. Revisamos juntos su resultado, nos cuenta qué está frenando su operación y le decimos con honestidad si un Diagnóstico exprés tiene sentido para su empresa, o si hay un paso más sencillo para empezar. Elija el día y la hora que le convengan.</p><div class="actions" style="margin-top:12px;justify-content:flex-start"><a class="btn" href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener">Agendar conversación</a><a class="btn ghost" id="ctaMail" href="mailto:contacto@andeyaconsulting.com">Escribirnos</a></div></div>
+  <div class="box cta"><h3>Conversemos 30 minutos, sin costo</h3><p>Es una primera conversación por videollamada, sin costo ni compromiso. Revisamos juntos su resultado, nos cuenta qué está frenando su operación y le decimos con honestidad si un Diagnóstico exprés tiene sentido para su empresa, o si hay un paso más sencillo para empezar. Elija el día y la hora que le convengan.</p><div class="actions" style="margin-top:12px;justify-content:flex-start"><a class="btn"id="ctaBook" href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener">Agendar conversación</a><a class="btn ghost" id="ctaMail" href="mailto:contacto@andeyaconsulting.com">Escribirnos</a></div></div>
   <p class="hint" id="resHint"></p>
 </section>
 
@@ -203,7 +203,14 @@ a.btn{text-decoration:none;display:inline-block}.btn.ghost{background:transparen
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbxN_3FRg07mu5NJU_jg6VJdwmPwhF4XLWGXzGn3lHbeGkaj6U5jYD8g5ztMERAAWqB9Pg/exec"; // URL de la aplicación web de Apps Script (termina en /exec)
 const RESULTS_EMAIL = "contacto@andeyaconsulting.com"; // Correo que se muestra si el envío automático falla
 const BOOKING_URL = "https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk"; // Opcional: enlace a su calendario de citas (Google Calendar, GoHighLevel, etc.)
-const WHATSAPP = ""; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
+const bookingUrl = () => {
+  const n = $("f-name").value.trim().split(/\s+/);
+  let tel = $("f-phone").value.replace(/[^\d+]/g, "");
+  if (/^\d{8}$/.test(tel)) tel = "+502" + tel;
+  const q = new URLSearchParams({ first_name: n.shift() || "", last_name: n.join(" "), email: $("f-email").value.trim(), phone: tel });
+  return BOOKING_URL + "?" + q.toString();
+};
+  const WHATSAPP = ""; // Opcional: número con código de país, sin signos (ejemplo 50255551234)
 const TABS = {1:"T1 Micro 1-10", 2:"T2 Pequena 11-80", 3:"T3 Mas de 80"};
 const TIER_OF = {"1 a 10":1, "11 a 80":2, "Más de 80":3};
 
@@ -395,7 +402,7 @@ function renderResult(){
   if (!res.prio.length) { const li = document.createElement("li"); li.innerHTML = "<p>No marcó señales frecuentes en ninguna área. Si aun así algo le preocupa, conversemos para entenderlo.</p>"; ol.append(li); }
   res.prio.forEach((d, i) => { const m = MSG[d.k]; const li = document.createElement("li");
     li.innerHTML = `<h3>${i + 1}. ${d.name} <span class="sig ${d.band}">${bandTxt(d.band)}</span></h3><dl><dt>Lo que vemos</dt><dd>${m.v}</dd><dt>Suele haber detrás</dt><dd>${m.d}</dd><dt>Siguiente paso</dt><dd>${m.n}</dd></dl>`; ol.append(li); });
-  $("ctaMail").href = `mailto:${RESULTS_EMAIL}?subject=${encodeURIComponent("Autoevaluación - " + company)}`;
+  $("ctaBook").href = bookingUrl();$("ctaMail").href = `mailto:${RESULTS_EMAIL}?subject=${encodeURIComponent("Autoevaluación - " + company)}`;
   $("resHint").textContent = "Las señales no son un diagnóstico: suelen estar asociadas a las causas descritas y orientan la conversación. El Diagnóstico exprés las confirma con datos.";
   drawRadar(res);
   refreshSummary(res);
@@ -407,7 +414,7 @@ function renderDone(){
   $("doneName").textContent = $("f-name").value.trim().split(" ")[0];
   $("doneReq").textContent = `${fecha}, ${$("c-hora").value.toLowerCase()}, por ${$("c-modo").value.toLowerCase()}.`;
   const links = $("doneLinks"); links.innerHTML = "";
-  if (BOOKING_URL) { const a = document.createElement("a"); a.className = "btn"; a.href = BOOKING_URL; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Elegir hora en nuestro calendario"; links.append(a); }
+  if (BOOKING_URL) { const a = document.createElement("a"); a.className = "btn"; a.href = bookingUrl(); a.target = "_blank"; a.rel = "noopener"; a.textContent = "Elegir hora en nuestro calendario"; links.append(a); }
   if (WHATSAPP) { const a = document.createElement("a"); a.className = "btn ghost"; a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hola, solicité una cita de Andeya Consulting desde la autoevaluación.")}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Escribirnos por WhatsApp"; links.append(a); }
   refreshSummary(); sendAppointment();
 }
