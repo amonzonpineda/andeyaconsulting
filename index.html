@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://andeyaconsulting.com/">
 <title>Andeya Consulting | Operaciones, calidad e indicadores</title>
-<meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Autoevaluación gratuita, diagnóstico exprés, proyectos de mejora y tableros de indicadores.">
+<meta name="description" content="Consultoría en Guatemala para planificar mejor, operar con calidad constante y demostrar resultados con indicadores. Autoevaluación gratuita, diagnóstico exprés, proyectos de mejora, tableros de indicadores, entrenamiento y coaching.">
 <meta property="og:title" content="Andeya Consulting">
 <meta property="og:description" content="Hacemos visible el camino a la excelencia. Consultoría en operaciones, calidad e indicadores en Guatemala.">
 <meta property="og:type" content="website">
@@ -93,7 +93,7 @@ footer .brand img{width:44px}
 .menu-btn span::after{position:absolute;top:7px}
 
 /* Hero */
-.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero{padding:72px 0 80px;position:relative;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center}
 .hero h1{margin:22px 0 24px}
 .hero h1 em{font-style:normal;color:var(--vino)}
@@ -105,6 +105,23 @@ footer .brand img{width:44px}
 .hero-stat{display:flex;align-items:baseline;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
 .hero-stat b{font-family:var(--sans);font-weight:700;font-size:2.1rem;color:var(--vino);min-width:118px;line-height:1}
 .hero-stat span{font-size:.93rem;color:var(--muted);line-height:1.4}
+.hero-note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+.hero-card .mark{width:84px;margin-bottom:18px}
+.hero-card-title{font-family:var(--brand);font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--vino)}
+.hero-path{list-style:none;display:grid;margin-top:12px}
+.hero-path li{display:grid;grid-template-columns:34px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.hero-path .n{width:34px;height:34px;border-radius:50%;background:var(--vino);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.92rem}
+.hero-path .hp-t{display:block;font-weight:600;color:var(--ink);font-size:1.02rem;line-height:1.3}
+.hero-path .hp-t em{font-style:normal;font-weight:600;color:var(--oro);font-size:.8rem;letter-spacing:.06em;margin-left:6px}
+.hero-path .hp-d{display:block;margin-top:4px;font-size:.92rem;color:var(--muted);line-height:1.45}
+.hero-proof .hero-stat b{min-width:70px}
+.video-sec{padding:16px 0 96px}
+.video-wrap{max-width:960px;margin:0 auto}
+.video-wrap video{width:100%;height:auto;display:block;border-radius:20px;background:var(--bg-alt);box-shadow:0 18px 50px rgba(30,26,27,.14);aspect-ratio:16/9}
+.video-cap{margin-top:14px;font-size:.88rem;color:var(--muted);text-align:center}
+.video-head{text-align:center;margin:0 auto 36px;max-width:640px}
+.video-head h2{margin-top:14px;font-size:clamp(1.6rem,3vw,2.2rem)}
+.hero-proof{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:64px}
 
 /* Problema */
 .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -123,6 +140,10 @@ footer .brand img{width:44px}
 .service .get b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro);margin-bottom:4px}
 .service .time{margin-top:auto;padding-top:18px;font-size:.82rem;font-weight:600;color:var(--vino)}
 .service .go{margin-top:auto;padding-top:18px;font-size:.88rem;font-weight:600;color:var(--vino)}
+.service-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:32px;background:var(--vino-tint)}
+.service-wide .idx{margin:0;align-self:flex-start}
+.service-wide .sw-body{flex:1;max-width:760px}
+.service-wide .time{margin-top:0;padding-top:0;white-space:nowrap}
 .services-note{margin-top:24px;font-size:.92rem;color:var(--muted);max-width:760px}
 
 /* Sectores */
@@ -231,6 +252,9 @@ body.single #contacto{padding-bottom:40px!important}
 /* Responsive */
 @media (max-width:1024px){
   .services{grid-template-columns:repeat(2,1fr)}
+  .service-wide{flex-direction:column;align-items:flex-start;gap:0}
+  .service-wide .idx{margin-bottom:16px}
+  .service-wide .time{margin-top:18px}
   .team{grid-template-columns:1fr}
   .tabs{grid-template-columns:1fr}
   .tab-list{flex-direction:row;overflow-x:auto;padding-bottom:4px}
@@ -239,13 +263,16 @@ body.single #contacto{padding-bottom:40px!important}
 }
 @media (max-width:860px){
   section{padding:76px 0}
+  .video-sec{padding:8px 0 64px}
   .nav-links{position:fixed;inset:92px 0 auto 0;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 28px 24px;border-bottom:1px solid var(--line);display:none}
   .nav-links.open{display:flex}
   .nav-links li{width:100%}
   .nav-links a{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
   .nav-links .btn{margin-top:16px;display:inline-flex;border:0;padding:12px 22px}
   .menu-btn{display:inline-flex}
-  .hero{padding:40px 0 72px}
+  .hero{padding:40px 0 56px}
+  .hero-proof{grid-template-columns:1fr;gap:0;margin-top:40px}
+  .hero-proof .hero-stat:first-child{border-top:1px solid var(--line)}
   .hero-grid,.contact,.purpose{grid-template-columns:1fr}
   .problem-grid,.results-grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr 1fr}
@@ -266,12 +293,14 @@ body.single #contacto{padding-bottom:40px!important}
 }
 
 /* Boton flotante de autoevaluacion */
-.float-cta{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--vino);color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 8px 24px rgba(30,26,27,.28);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,background .2s,visibility 0s .25s}
-.float-cta.is-visible{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.float-cta{position:fixed;left:50%;bottom:20px;white-space:nowrap;z-index:50;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:var(--vino);color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;box-shadow:0 8px 24px rgba(30,26,27,.28);opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .25s,transform .25s,background .2s,visibility 0s .25s}
+.float-cta.is-visible{opacity:1;visibility:visible;transform:translateX(-50%);transition-delay:0s}
+.float-cta.is-visible span{display:inline-block;animation:ctaNudge 2.6s ease-in-out 1.2s infinite}
+@keyframes ctaNudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(5px)}90%{transform:translateX(0)}}
 .float-cta:hover{background:var(--vino-dark)}
 .float-cta:focus-visible{outline:3px solid var(--oro-light);outline-offset:3px}
-@media(max-width:600px){.float-cta{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));padding:12px 18px;font-size:.9rem}}
-@media(prefers-reduced-motion:reduce){.float-cta{transition:none}}
+@media(max-width:600px){.float-cta{bottom:calc(14px + env(safe-area-inset-bottom));padding:12px 18px;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){.float-cta{transition:none}.float-cta.is-visible span{animation:none}}
 </style>
 </head>
 <body>
@@ -306,19 +335,44 @@ body.single #contacto{padding-bottom:40px!important}
       <h1>Operaciones que se planifican, se miden y <em>se sostienen.</em></h1>
       <p class="lead">Ayudamos a organizaciones que atienden a muchas personas a planificar mejor, operar con calidad constante y demostrar sus resultados con indicadores.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener" data-modal="m-agenda">Agende una conversación</a>
-        <a class="btn btn-ghost" href="autoevaluacion.html">Autoevaluación gratuita</a>
+        <a class="btn btn-primary" href="autoevaluacion.html">Autoevaluación gratuita</a>
+        <a class="btn btn-ghost" href="https://api.leadconnectorhq.com/widget/booking/sLvfYkxR4xKXafVIT3xk" target="_blank" rel="noopener" data-modal="m-agenda">Agende una conversación</a>
       </div>
+      <p class="hero-note">Sin costo · de 3 a 8 minutos · recibe su resultado al terminar.</p>
     </div>
     <div class="hero-visual reveal">
       <div class="hero-card">
-        <img class="mark" src="andeya-simbolo-264.png" alt="Símbolo de Andeya Consulting: sigma con torre andon" width="132" height="113">
-        <div class="hero-stats">
-          <div class="hero-stat"><b>27+</b><span>años de experiencia combinada en operaciones globales y transformación</span></div>
-          <div class="hero-stat"><b>3</b><span>regiones atendidas en nuestra trayectoria: LATAM, EMEA y APAC</span></div>
-          <div class="hero-stat"><b>4</b><span>servicios, desde una autoevaluación gratuita hasta un tablero mensual de indicadores</span></div>
-        </div>
+        <img class="mark" src="andeya-simbolo-264.png" alt="Símbolo de Andeya Consulting: sigma con torre andon" width="84" height="72">
+        <div class="hero-card-title">Cómo empezar</div>
+        <ol class="hero-path">
+          <li><span class="n">1</span><span><span class="hp-t">Autoevaluación <em>SIN COSTO</em></span><span class="hp-d">Tres partes cortas, de 3 a 8 minutos. Usted marca lo que ya vive en su empresa.</span></span></li>
+          <li><span class="n">2</span><span><span class="hp-t">Conversación de 30 minutos <em>SIN COSTO</em></span><span class="hp-d">Por Google Meet. Revisamos su autoevaluación, conversamos sobre cómo ve su empresa y le decimos con honestidad si un diagnóstico tiene sentido.</span></span></li>
+          <li><span class="n">3</span><span><span class="hp-t">Diagnóstico exprés</span><span class="hp-d">De 1 a 2 semanas, sobre un proceso crítico, con lo que mide una semana de trabajo real.</span></span></li>
+        </ol>
       </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-proof reveal">
+      <div class="hero-stat"><b>27+</b><span>años de experiencia combinada en operaciones globales y transformación</span></div>
+      <div class="hero-stat"><b>3</b><span>regiones atendidas en nuestra trayectoria: LATAM, EMEA y APAC</span></div>
+      <div class="hero-stat"><b>5</b><span>servicios, desde una autoevaluación gratuita hasta entrenamiento y coaching para sus equipos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="video-sec" id="video">
+  <div class="wrap">
+    <div class="video-head reveal">
+      <span class="eyebrow">En 40 segundos</span>
+      <h2>Así empieza a trabajar con Andeya</h2>
+    </div>
+    <div class="video-wrap reveal">
+      <video id="introVideo" controls playsinline preload="none" poster="andeya-video-poster.jpg" width="1920" height="1080" aria-label="Video: de la autoevaluación gratuita a la conversación de 30 minutos">
+        <source src="andeya-video-autoevaluacion.mp4" type="video/mp4">
+      </video>
+      <p class="video-cap">Autoevaluación, resultado y conversación, en tres pasos. Con sonido.</p>
     </div>
   </div>
 </section>
@@ -355,12 +409,12 @@ body.single #contacto{padding-bottom:40px!important}
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Servicios</span>
-      <h2>Cuatro servicios, un mismo camino</h2>
+      <h2>Cinco servicios, un mismo camino</h2>
       <p class="lead">Cada servicio responde una pregunta concreta y termina en un resultado que se puede medir. Puede empezar por cualquiera y seguir al siguiente cuando haya confianza.</p>
     </div>
     <div class="services reveal">
       <article class="service">
-        <span class="idx">01 <span class="free">GRATIS</span></span>
+        <span class="idx">01 <span class="free">SIN COSTO</span></span>
         <h3>Autoevaluación</h3>
         <p class="q">¿Qué de lo que vivo tiene nombre y tiene arreglo?</p>
         <p>Reconoce los síntomas de su operación, estima cuánto le cuestan y mide cómo trabaja hoy su empresa.</p>
@@ -386,6 +440,15 @@ body.single #contacto{padding-bottom:40px!important}
         <p class="q">¿Cómo sé que sigue funcionando?</p>
         <p>Definimos de 5 a 8 indicadores con una sola definición, armamos un tablero sencillo e instalamos una reunión mensual de 60 minutos para decidir.</p>
         <span class="time">Mínimo 6 meses</span>
+      </article>
+      <article class="service service-wide">
+        <span class="idx">05</span>
+        <div class="sw-body">
+          <h3>Entrenamiento y coaching</h3>
+          <p class="q">¿Cómo logro que mi gente sostenga la mejora?</p>
+          <p>Capacitamos a su equipo en las herramientas de mejora y en el uso de indicadores, y acompañamos a jefes y supervisores a dirigir, dar retroalimentación y mantener la rutina. Se puede contratar solo o junto con cualquiera de los servicios anteriores.</p>
+        </div>
+        <span class="time">A la medida de su equipo</span>
       </article>
     </div>
     <p class="services-note reveal">Cada servicio se puede contratar por separado. Las condiciones comerciales se comparten después de la primera conversación, cuando ya entendemos el problema.</p>
@@ -668,6 +731,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 document.getElementById('year').textContent=new Date().getFullYear();
+
+// Video: avisa a Analytics la primera vez que se reproduce
+const iv=document.getElementById('introVideo');
+if(iv) iv.addEventListener('play',()=>{ if(typeof gtag==='function') gtag('event','video_play',{video_title:'Asi empieza a trabajar con Andeya'}); },{once:true});
 
 // Vistas: «Inicio» muestra todo (menos Nosotros); cada opción del menú muestra solo su sección
 const views=[...document.querySelectorAll('main > section')];
